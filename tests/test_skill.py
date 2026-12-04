@@ -8,6 +8,18 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Run template scripts with -E (ignore PYTHON* env vars) rather than -I:
+# -I also disables the user site-packages, so numpy installed with
+# `pip install --user` became invisible and the template tests errored.
+PY = [sys.executable, "-E"]
+
+try:
+    import numpy  # noqa: F401
+    HAS_NUMPY = True
+except ImportError:
+    HAS_NUMPY = False
+needs_numpy = unittest.skipUnless(HAS_NUMPY, "numpy not installed (pip install -r requirements.txt)")
 sys.path.insert(0, str(ROOT / "scripts"))
 from quality_gate import difficulty, review, lint, audit, DIFFICULTY, REVIEW, MAJORS
 
@@ -363,11 +375,12 @@ class LatexNumberingTests(unittest.TestCase):
         self.assertEqual(r["status"], "needs_attention")
 
 
+@needs_numpy
 class TemplateTests(unittest.TestCase):
     def test_convergence_template_runs(self):
         script = ROOT / "assets" / "templates" / "convergence_study.py"
         with tempfile.TemporaryDirectory() as td:
-            subprocess.run([sys.executable, "-I", str(script), "--out", td],
+            subprocess.run([*PY, str(script), "--out", td],
                            check=True, capture_output=True, text=True)
             with open(Path(td) / "convergence_runs.csv", encoding="utf-8") as fh:
                 rows = list(csv.DictReader(fh))
@@ -389,7 +402,7 @@ class TemplateTests(unittest.TestCase):
         script = ROOT / "assets" / "templates" / "mc_simulation.py"
         with tempfile.TemporaryDirectory() as td1, tempfile.TemporaryDirectory() as td2:
             for td in (td1, td2):
-                subprocess.run([sys.executable, "-I", str(script), "--quick",
+                subprocess.run([*PY, str(script), "--quick",
                                 "--seed", "7", "--out", td],
                                check=True, capture_output=True, text=True)
             a = (Path(td1) / "mc_coverage.csv").read_text(encoding="utf-8")
@@ -471,6 +484,7 @@ class ConvergenceCriteriaTests(unittest.TestCase):
         self.assertIn(reason, ("non_contiguous_or_insufficient", "insufficient_points"))
 
 
+@needs_numpy
 class MonteCarloCriteriaTests(unittest.TestCase):
     """验收回归 2：改 bootstrap 次数不得改变数据样本。"""
 
@@ -488,7 +502,7 @@ class MonteCarloCriteriaTests(unittest.TestCase):
         script = ROOT / "assets" / "templates" / "mc_simulation.py"
         with tempfile.TemporaryDirectory() as td5, tempfile.TemporaryDirectory() as td10:
             for td, boot in ((td5, "5"), (td10, "10")):
-                subprocess.run([sys.executable, "-I", str(script), "--quick",
+                subprocess.run([*PY, str(script), "--quick",
                                 "--boot", boot, "--seed", "11", "--out", td],
                                check=True, capture_output=True, text=True)
             meta5 = json.loads((Path(td5) / "mc_meta.json").read_text(encoding="utf-8"))
@@ -511,7 +525,7 @@ class MonteCarloCriteriaTests(unittest.TestCase):
     def test_pairwise_file_has_paired_difference(self):
         script = ROOT / "assets" / "templates" / "mc_simulation.py"
         with tempfile.TemporaryDirectory() as td:
-            subprocess.run([sys.executable, "-I", str(script), "--quick",
+            subprocess.run([*PY, str(script), "--quick",
                             "--seed", "3", "--out", td],
                            check=True, capture_output=True, text=True)
             rows = read_csv(Path(td) / "mc_pairwise.csv")
@@ -573,11 +587,12 @@ class AuditKeyedTests(unittest.TestCase):
         self.assertTrue(r["warnings"])
 
 
+@needs_numpy
 class HeatTemplateTests(unittest.TestCase):
     def test_heat_orders_and_cfl(self):
         script = ROOT / "assets" / "templates" / "heat_equation_study.py"
         with tempfile.TemporaryDirectory() as td:
-            subprocess.run([sys.executable, "-I", str(script), "--out", td],
+            subprocess.run([*PY, str(script), "--out", td],
                            check=True, capture_output=True, text=True)
             rows = read_csv(Path(td) / "heat_runs.csv")
         space = [r for r in rows if r["study"] == "space" and r["order"]]
@@ -591,11 +606,12 @@ class HeatTemplateTests(unittest.TestCase):
         self.assertGreater(max(float(r["max_abs"]) for r in cfl), 1e3)
 
 
+@needs_numpy
 class HeteroRegressionTests(unittest.TestCase):
     def test_template_runs_and_reports_hc3(self):
         script = ROOT / "assets" / "templates" / "heteroskedastic_regression.py"
         with tempfile.TemporaryDirectory() as td:
-            subprocess.run([sys.executable, "-I", str(script), "--quick", "--out", td],
+            subprocess.run([*PY, str(script), "--quick", "--out", td],
                            check=True, capture_output=True, text=True)
             est = read_csv(Path(td) / "hetero_estimates.csv")
             sim = read_csv(Path(td) / "hetero_simulation.csv")
@@ -613,6 +629,7 @@ class HeteroRegressionTests(unittest.TestCase):
         self.assertGreaterEqual(cov["ols_hc3"], cov["ols_conventional"] - 0.02)
 
 
+@needs_numpy
 class LeakageTemplateTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -653,7 +670,7 @@ class LeakageTemplateTests(unittest.TestCase):
     def test_cli_writes_leakage_checks(self):
         script = ROOT / "assets" / "templates" / "leakage_safe_classification.py"
         with tempfile.TemporaryDirectory() as td:
-            subprocess.run([sys.executable, "-I", str(script), "--out", td],
+            subprocess.run([*PY, str(script), "--out", td],
                            check=True, capture_output=True, text=True)
             meta = json.loads((Path(td) / "clf_meta.json").read_text(encoding="utf-8"))
             self.assertTrue(meta["leakage_checks"]["group_disjoint"])

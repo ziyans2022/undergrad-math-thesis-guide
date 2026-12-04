@@ -12,7 +12,15 @@
 - `examples/worked-cases.md`：四专业端到端微型示范（含典型纠偏与答辩 L4 追问）。
 - `tests/`：开发期单元测试与 37 条行为评估用例（部署到纯运行时 Skill 平台时，可仅打包 `SKILL.md`、`references/`、`examples/`、`scripts/`、`assets/`）。
 
-## 可选辅助工具（Python 3，标准库）
+## 可选辅助工具（Python 3）
+`scripts/quality_gate.py` 只用标准库；`assets/templates/` 下的五个模板脚本需要 NumPy（`mc_simulation.py` 可选 SciPy）：
+
+```sh
+pip install -r requirements.txt
+```
+
+未安装 NumPy 时，单元测试会自动跳过模板相关用例，其余照常运行。
+
 在 Skill 根目录运行：
 
 ```sh

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v2.6.1
+- **测试可移植性**：模板测试改用 `python -E` 调用脚本（原 `-I` 会屏蔽用户级 site-packages，`pip install --user` 安装的 NumPy 不可见，导致 6 条用例报错）；未安装 NumPy 时模板相关用例自动跳过。
+- **依赖说明**：新增 `requirements.txt`（NumPy，SciPy 可选），README 注明只有模板脚本需要 NumPy。
+
 ## v2.6
 本版针对"代码结果如何写进论文结论"的判定错误，按三条验收回归测试组织：同精度比较必须报告是否达到同一误差目标；改 bootstrap 次数必须保留同一份数据；数值抄错行必须定位到具体行与列。
 
