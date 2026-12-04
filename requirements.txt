@@ -1,0 +1,4 @@
+# Only the template scripts in assets/templates/ need these.
+# scripts/quality_gate.py uses the Python 3 standard library only.
+numpy>=1.22
+# optional: scipy (exact t quantiles in mc_simulation.py)
