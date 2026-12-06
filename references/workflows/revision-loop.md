@@ -1,23 +1,23 @@
-# 审稿—修订闭环工作流
+# Review–Revision Loop Workflow
 
-## 1. 执行顺序与原则
-1. **读入与冲突仲裁**：读取现稿、审稿意见与学校约束，整理修订任务表。若多条意见互相冲突，明确指出并以**数学正确性 > 学校明确规定 > 风格偏好**为优先级。
-2. **分级修复**：先修 **P0**（错误证明、缺证、虚构、逻辑断裂），再修 **P1**（方法、深度、诊断补充），最后修 **P2**（语言润色与排版格式）。
-3. **交付真实改动**：实际修改用户要求的内容（完整修订段落或局部替换补丁），不只给“建议把这里改一下”的空泛计划。保留原文中已正确的结论、来源与记号；确实缺数据或核心证明时，如实保留 `[待补]` 占位或降级结论，绝不编补。
-4. **联动复审**：修改一处定义、假设或结果后，必须同步检查受影响的后续推导、摘要、结论与参考文献；复评分须使用相同量表与范围，避免虚假提分。
+## 1. Order of execution and principles
+1. **Read in and arbitrate conflicts**: read the current draft, review comments and school constraints, and organize a revision task list. If comments conflict, point this out explicitly and prioritize **mathematical correctness > explicit school rules > style preferences**.
+2. **Fix by severity**: fix **P0** first (wrong proofs, missing proofs, fabrication, broken logic), then **P1** (methods, depth, additional diagnostics), and finally **P2** (language polishing and formatting).
+3. **Deliver real changes**: actually revise what the user asked for (complete revised paragraphs or local replacement patches), not a vague plan like "suggest changing this here". Keep conclusions, sources and notation in the original that are already correct; where data or a core proof is genuinely missing, honestly keep a `[待补]` placeholder (English output: `[to be supplied]`) or weaken the conclusion, and never fill it in with invented material.
+4. **Linked re-review**: after changing a definition, hypothesis or result, also check the affected later derivations, abstract, conclusion and references; re-scoring must use the same rubric and scope, to avoid a fake score increase.
 
-## 2. 局部修改补丁（Patch）交付模板
-对每一处实质改动，按“原文 → 修订稿 → 修改依据”清晰呈现：
+## 2. Local revision patch delivery template
+Present each substantive change clearly as "original → revised → rationale" (in Chinese output, translate the field names: 原句 / 修订后 / 修改依据与联动影响):
 ```markdown
-### [R1 / P0] 定位：第 3.2 节 定理 3.1
-- **原句**：…
-- **修订后**：…
-- **修改依据与联动影响**：（反例/定理依据；需同步更新摘要与第 5 章结论第 2 条）
+### [R1 / P0] Location: Section 3.2, Theorem 3.1
+- **Original**: …
+- **Revised**: …
+- **Rationale and linked effects**: (counterexample / supporting theorem; the abstract and item 2 of the Chapter 5 conclusions must be updated accordingly)
 ```
 
-## 3. 修订记录与复审验收表
-| 任务 ID | 优先级 | 定位 | 修订状态 | 修改证据 / 留存缺口 | 联动检查项 |
+## 3. Revision log and re-review acceptance table
+| Task ID | Priority | Location | Revision status | Evidence of change / remaining gap | Linked checks |
 |---|---|---|---|---|---|
-| R1 | P0 | 第 3.2 节 | `fixed` / `partial` / `open` / `not-applicable` | 已替换为紧区间假设并补反例 | 摘要与第 5 章待同步复核 |
+| R1 | P0 | Section 3.2 | `fixed` / `partial` / `open` / `not-applicable` | Replaced with a compact-interval hypothesis and added a counterexample | Abstract and Chapter 5 to be re-checked accordingly |
 
-> **红线**：严禁把“计划修改”标记为 `fixed`；无原文时说明仅提供示范补丁，待对照原文落地后复审。
+> **Red line**: never mark a "planned change" as `fixed`; without the original text, say that only a model patch is provided, to be re-reviewed once it has been applied against the original.

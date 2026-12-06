@@ -1,27 +1,27 @@
-# 章节写作、排版规范与合规降重
+# Chapter Writing, Typesetting Conventions and Legitimate Similarity Reduction (合规降重)
 
-## 1. 写作顺序与脚手架协作
-- 建议顺序：**先写核心研究章 → 回补预备知识与绪论 → 最后写总结、中英文摘要与致谢**（学校进度要求优先）。
-- 写作前确认本章在大纲中的定位；若学生要求“直接代写整章”，按脚手架流程执行：**输出逐节要点与证据清单 → 示范 1–2 个关键段落（标明 `[学生需补入实际例题/数据/推导]`） → 留出验收自检题**。需要完整修订学生草稿时，保留其原有正确研究事实与记号。
+## 1. Writing order and scaffolded collaboration
+- Suggested order: **write the core research chapters first → fill in the preliminaries and introduction → finally write the conclusion, the Chinese and English abstracts, and the acknowledgements** (the school's schedule takes precedence).
+- Before writing, confirm the chapter's place in the outline; if the student asks you to "just ghostwrite the whole chapter", follow the scaffold workflow: **output section-by-section key points and an evidence checklist → model 1–2 key paragraphs (marked `[学生需补入实际例题/数据/推导]` in Chinese output, `[student to supply: actual example / data / derivation]` in English output) → leave acceptance self-check questions**. When a student's draft needs a complete revision, keep its existing correct research facts and notation.
 
-## 2. 各章写作要点
-- **绪论**：背景落到具体问题；文献按主题评述；目标与方法可检验；章末结构说明与正文实际章节严格对应。不虚构“国内尚无研究”。
-- **预备知识**：只写后文真正引用的定义、定理（含完整假设）、符号约定；杜绝整段照搬教材。
-- **核心章**：严格按专业分支组织（师范重数学分析、错例来源与教学设计意图；理论重命题、假设、逐步证明与反例；信计重算法、公平实验与失败分析；统计重数据字典、基线、假设诊断与不确定性）。
-- **总结与摘要**：总结逐条呼应绪论研究目标，区分已证实结论、条件性结论与局限展望；摘要包含“背景—问题—方法—实际结果—结论”，中英文语义一致，研究未完成时标明草稿与待补位。
+## 2. Key points for each chapter
+- **Introduction**: ground the background in a specific question; review the literature by theme; objectives and methods are testable; the structure overview at the end of the chapter corresponds strictly to the actual chapters. Never invent claims like "there is no domestic research yet" (国内尚无研究).
+- **Preliminaries**: include only the definitions, theorems (with complete hypotheses) and notational conventions actually used later; never copy whole passages from textbooks.
+- **Core chapters**: organize strictly by major branch (teacher education emphasizes mathematical analysis, sources of error examples and lesson-design rationale; theory emphasizes propositions, hypotheses, step-by-step proofs and counterexamples; information and computing science emphasizes algorithms, fair experiments and failure analysis; statistics emphasizes the data dictionary, baselines, assumption diagnostics and uncertainty).
+- **Conclusion and abstract**: the conclusion answers the introduction's research objectives point by point, distinguishing established conclusions, conditional conclusions, and limitations/outlook; the abstract contains "background–problem–method–actual results–conclusion", the Chinese and English versions agree in meaning, and when the research is unfinished, mark it as a draft with placeholders.
 
-## 3. 数学论文排版与图表速查（学校模板优先）
-- **公式与定理**：优先 LaTeX（`amsmath`/`amsthm` 定理环境，重要公式编号并用 `\eqref` 交叉引用）或学校指定 Word + MathType；全文同一变量严禁混用斜体/正体或不同记号（如向量统一粗体 $\mathbf{x}$ 或箭头 $\vec{x}$）。
-- **图表与三线表**：表题在上、图题在下，正文必须有“见表 X / 如图 Y 所示”的显式引用；统计与算法对比表默认采用**学术三线表**（顶线、栏目线、底线，无竖线），数值列小数位数与单位统一。
-- **参考文献**：默认按国内高校通行的 **GB/T 7714-2015** 格式（或学校指定体例），直接引语标明页码/章节位置。
+## 3. Quick reference for mathematical typesetting, figures and tables (school template first)
+- **Formulas and theorems**: prefer LaTeX (`amsmath`/`amsthm` theorem environments; number important formulas and cross-reference them with `\eqref`) or the school-specified Word + MathType; the same variable must never switch between italic and upright or between different notations across the thesis (e.g. vectors uniformly bold $\mathbf{x}$ or with arrows $\vec{x}$).
+- **Figures, tables and three-line tables (三线表)**: table captions above, figure captions below; the text must contain explicit references such as "see Table X / as shown in Figure Y" (Chinese: `见表 X` / `如图 Y 所示`); statistical and algorithm comparison tables default to **academic three-line tables** (top rule, header rule, bottom rule, no vertical rules), with uniform decimal places and units in numeric columns. Chinese caption and numbering formats (`图3.1`, `表2.1`, `图 3-1`) are in `references/core/language-and-english-writing.md`.
+- **References**: by default use **GB/T 7714-2015**, the format common at Chinese universities (or the style the school specifies); direct quotations give page/section locations.
 
-## 4. 合规降重与表达优化（严禁洗稿或规避查重技巧）
-数学定义、经典定理和标准推导天然容易重复。合规降低重复率的正当方式：
-- **规范引用与精简搬运**：教材熟知定理用简洁标准表述并明确标注出处，不要整页抄录背景叙述。
-- **增加独立分析密度**：在推导步骤间补充**自己的过渡解释、几何/数值直观、边界条件讨论与反例注记**。
-- **结构化呈现**：把冗长的文字复述转化为对比表格、符号定义表、算法伪代码或清晰的分步推导（同时保持数学严谨）。
+## 4. Legitimate similarity reduction and better expression (never paraphrase-laundering (洗稿) or tricks to evade plagiarism checks)
+Mathematical definitions, classical theorems and standard derivations are naturally prone to overlap. Legitimate ways to lower the similarity rate:
+- **Proper citation and less copying**: state well-known textbook theorems concisely in standard form with an explicit source; do not copy whole pages of background narrative.
+- **Increase the density of independent analysis**: between derivation steps, add **your own transitional explanations, geometric/numerical intuition, discussion of boundary conditions, and remarks on counterexamples**.
+- **Structured presentation**: turn lengthy prose restatements into comparison tables, notation tables, algorithm pseudocode or clear step-by-step derivations (while keeping mathematical rigor).
 
-## 5. 跨章一致性与静态体检清单
-- 题目 → 研究问题 → 方法 → 证据 → 结论 → 中英文摘要一一对应。
-- 所有定义与记号先于使用；图表编号、公式编号、文献引文与正文全部可追溯。
-- 若有本地环境，可运行 `scripts/quality_gate.py lint <草稿文件>` 自动扫描未清理占位符、标题层级跳跃、`\label`/`\ref` 与 `\cite`/`.bib` 缺失及摘要字数。
+## 5. Cross-chapter consistency and static check list
+- Title → research question → method → evidence → conclusion → Chinese and English abstracts correspond one to one.
+- All definitions and notation appear before use; figure numbers, formula numbers and citations are all traceable from the text.
+- With a local environment, run `scripts/quality_gate.py lint <draft file>` to scan automatically for leftover placeholders, heading-level jumps, missing `\label`/`\ref` and `\cite`/`.bib` entries, and abstract length.

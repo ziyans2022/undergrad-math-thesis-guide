@@ -1,27 +1,29 @@
-# 四专业端到端微型示范（均为构造，不是已完成论文）
+# End-to-End Mini Demonstrations for the Four Majors (all constructed; none is a finished thesis)
 
-## 1. 数学师范：高中导数“恒成立问题”教学设计（无实习版）
-- **题目**：高中导数应用中“恒成立问题”的解题策略与教学设计
-- **核心问题**：学生在闭区间恒成立问题中为何常因“只验端点”或“盲目参变分离”失分？如何通过教学设计突破？
-- **关键数学分析与构造错例**：对 $x\in[0,2]$，$x^2-2x+a\ge 0$ 当且仅当 $a\ge 1$（配方 $(x-1)^2+a-1\ge 0$，最小值在内部点 $x=1$ 取得）。构造错例：仅代入端点 $x=0,2$ 误得 $a\ge 0$。
-- **教学片段与高质量设计意图**：展示“仅验端点”错解 → 引导画出抛物线图像发现 $x=1$ 处落入 $x$ 轴下方（**设计意图**：制造认知冲突，将“区间恒成立”精准等价转化为“闭区间最小值非负”，而非泛泛写“激发兴趣”）。
-- **常见错法纠偏**：不把构造错例写成“调研发现某校 60% 学生犯错”；文末只写评价量表与预期表现，不虚构实测提升。
-- **答辩 L4 追问**：“如果把闭区间 $[0,2]$ 改成开区间 $(0,2)$，你刚才的‘最小值非负’等价转化还成立吗？”
+These cases are written in English for reference. When the user writes in Chinese, produce the equivalent content in Chinese (e.g. the title in case 1 would be 《高中导数应用中“恒成立问题”的解题策略与教学设计》).
 
-## 2. 信息与计算科学：求根算法的公平对比与失败分析
-- **题目**：二分法、割线法与 Newton 法求根的收敛阶验证及初值敏感性比较
-- **核心问题**：在相同残差阈值与求值预算下，三者在单根、重根与奇异导数点上的收敛阶与总求值成本如何权衡？
-- **公平对比片段**：以 $f(x)=x^2-2$ 为单根算例（二分初始区间 $[1,2]$，Newton 初值 $x_0=1$，容差 $|f(x)|<10^{-10}$），除步数外同步统计 $f$ 与 $f'$ 总求值次数并计算经验收敛阶 $p\approx \ln(e_{k+1}/e_k)/\ln(e_k/e_{k-1})$；**必须纳入失败用例** $x_0=0$（触发 $f'(0)=0$ 奇异中止）与重根 $(x-1)^3$（Newton 退化为线性收敛）。
-- **常见错法纠偏**：未实际运行代码时只给表格框架与 `[未运行]`，绝不编造耗时或迭代次数；不拿单次运行时间宣称普适加速比。
-- **答辩 L4 追问**：“为什么每步只算 1 次 $f$ 的割线法在 $f'$ 计算昂贵时可能比二阶收敛的 Newton 法更省总计算量？”
+## 1. Math teacher education: lesson design for "always-holds problems" (恒成立问题) with derivatives in high school (version without a practicum)
+- **Title**: Problem-solving strategies and lesson design for "always-holds problems" in applications of derivatives in high school
+- **Core question**: why do students so often lose marks on closed-interval always-holds problems by "checking only the endpoints" (只验端点) or "blindly separating the parameter" (盲目参变分离)? How can a lesson design overcome this?
+- **Key mathematical analysis and constructed error example**: for $x\in[0,2]$, $x^2-2x+a\ge 0$ if and only if $a\ge 1$ (completing the square gives $(x-1)^2+a-1\ge 0$, with the minimum attained at the interior point $x=1$). Constructed error example: substituting only the endpoints $x=0,2$ wrongly gives $a\ge 0$.
+- **Teaching excerpt and a high-quality design rationale**: show the wrong "check only the endpoints" solution → guide students to sketch the parabola and discover that it dips below the $x$-axis at $x=1$ (**design rationale**: create cognitive conflict and turn "holds on the interval" precisely into the equivalent "the minimum on the closed interval is nonnegative", rather than vaguely writing "stimulate interest").
+- **Correcting common mistakes**: do not write the constructed error example up as "a survey found that 60% of students at some school make this error"; the end of the thesis contains only the evaluation rubric and expected performance, with no invented measured improvement.
+- **Defense L4 question**: "If the closed interval $[0,2]$ is changed to the open interval $(0,2)$, does your equivalence with 'the minimum is nonnegative' still hold?"
 
-## 3. 统计学：公开数据回归诊断与防泄漏示范
-- **题目**：基于公开数据集的多元线性回归建模、异方差诊断与稳健估计比较
-- **核心问题**：在存在异方差与多重共线性时，普通 OLS、加权最小二乘（WLS）与稳健回归（Huber）的参数估计精度与区间覆盖表现有何差异？
-- **规范流程片段**：先建数据字典（记录来源日期、许可、缺失率与分类变量参照组）与描述性统计 Table 1 → 若含预测任务，**先划分训练/测试集，再仅在训练集上拟合标准化与缺失填补** → 报告三线表（估计系数、SE、95% 置信区间、$p$ 值、VIF）→ 附残差 Q–Q 图与残差 vs. 拟合值图。
-- **常见错法纠偏**：禁止直接贴 SPSS/R 原始控制台截图；禁止把观察性数据的显著回归系数写成“变量 X 导致 Y 上升”；若做时间序列预测须按时间顺序滚动切分。
-- **答辩 L4 追问**：“如果残差呈现明显漏斗状异方差，OLS 系数估计还是无偏的吗？哪一项推断会失效？”
+## 2. Information and computing science: fair comparison and failure analysis of root-finding algorithms
+- **Title**: Verification of the order of convergence of bisection, secant and Newton's method for root-finding, and comparison of sensitivity to the initial value
+- **Core question**: under the same residual threshold and evaluation budget, how do the three trade off order of convergence and total evaluation cost at simple roots, multiple roots and points where the derivative is singular?
+- **Fair-comparison excerpt**: with $f(x)=x^2-2$ as the simple-root test problem (bisection initial interval $[1,2]$, Newton initial value $x_0=1$, tolerance $|f(x)|<10^{-10}$), count the total evaluations of $f$ and $f'$ in addition to steps, and compute the empirical order of convergence $p\approx \ln(e_{k+1}/e_k)/\ln(e_k/e_{k-1})$; **failure cases must be included**: $x_0=0$ (triggers the singular stop $f'(0)=0$) and the multiple root $(x-1)^3$ (Newton degrades to linear convergence).
+- **Correcting common mistakes**: when the code has not actually been run, give only the table frame with `[未运行]` (English output: `[not run]`), and never invent timings or iteration counts; never use a single run time to claim a universal speedup.
+- **Defense L4 question**: "Why can the secant method, which computes $f$ only once per step, use less total computation than the quadratically convergent Newton method when $f'$ is expensive to compute?"
 
-## 4. 数学理论：线性同余方程解结构重构
-- **题目**：线性同余方程 $ax\equiv b \pmod m$ 的解结构与非互素情形分析
-- **核心结果与反例**：设 $m\ge 2, d=\gcd(a,m)$，有解当且仅当 $d\mid b$，且恰有 $d$ 个模 $m$ 互不同余解（必要性由整除性，充分性由 Bézout 等式构造，约去 $d$ 后模 $m/d$ 唯一解提升得 $d$ 类）。反例：$4x\equiv 3 \pmod 6$ 无解；$4x\equiv 2 \pmod 6$ 有解 $x\equiv 2,5 \pmod 6$。明确标注为经典定理重构，不宣称原创。
+## 3. Statistics: regression diagnostics on public data and a leakage-prevention demonstration
+- **Title**: Multiple linear regression modeling, heteroskedasticity diagnostics and comparison of robust estimators on a public dataset
+- **Core question**: in the presence of heteroskedasticity and multicollinearity, how do ordinary OLS, weighted least squares (WLS) and robust regression (Huber) differ in the precision of parameter estimates and in interval coverage?
+- **Standard workflow excerpt**: first build the data dictionary (recording source and date, license, missing rates and the reference groups of categorical variables) and the descriptive statistics Table 1 → if there is a prediction task, **split train/test first, then fit standardization and imputation on the training set only** → report a three-line table (estimated coefficients, SE, 95% confidence intervals, $p$ values, VIF) → attach a residual Q–Q plot and a residuals vs. fitted plot.
+- **Correcting common mistakes**: never paste raw SPSS/R console screenshots; never write a significant regression coefficient on observational data as "variable X causes Y to rise" (变量 X 导致 Y 上升); for time-series forecasting, use rolling splits in time order.
+- **Defense L4 question**: "If the residuals show clear funnel-shaped heteroskedasticity, are the OLS coefficient estimates still unbiased? Which part of the inference breaks down?"
+
+## 4. Mathematical theory: reconstructing the solution structure of linear congruences
+- **Title**: Solution structure of the linear congruence $ax\equiv b \pmod m$ and analysis of the non-coprime case
+- **Core result and counterexamples**: let $m\ge 2, d=\gcd(a,m)$; a solution exists if and only if $d\mid b$, and then there are exactly $d$ solutions that are pairwise incongruent modulo $m$ (necessity follows from divisibility; sufficiency is constructed from Bézout's identity: after cancelling $d$, the unique solution modulo $m/d$ lifts to $d$ classes). Counterexamples: $4x\equiv 3 \pmod 6$ has no solution; $4x\equiv 2 \pmod 6$ has solutions $x\equiv 2,5 \pmod 6$. Clearly labeled as a reconstruction of a classical theorem, with no claim of originality.

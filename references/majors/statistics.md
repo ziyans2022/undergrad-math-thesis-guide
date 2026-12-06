@@ -1,105 +1,105 @@
-# 统计学
+# Statistics (统计学)
 
-## 1. 核心定位与章节蓝图
-- **定位**：**可回答的统计问题 + 合法真实/公开数据（或明确声明的蒙特卡洛模拟研究）+ 探索性分析 + 合理模型与基线 + 假设诊断与不确定性量化**。
-- **先分流：参数推断还是预测评估。** 结论句是"X 每增加一单位，Y 平均变化多少"属于参数推断，重点是标准误、区间与异方差；结论句是"模型对新样本预测得多准"属于预测评估，重点是切分、预处理泄漏与校准。两条流程不能混用：预测任务用 $R^2$ 讲效应、推断任务用 AUC 讲精度，都是答非所问。
-- **可直接改用的骨架**：参数推断见 `assets/templates/heteroskedastic_regression.py`（OLS/普通 SE/HC3、BP 与 Cook、自动三线表、覆盖率模拟）；预测评估见 `assets/templates/leakage_safe_classification.py`（分层/分组/时间切分、折内 Pipeline、验证集选阈值与校准表）；模拟研究见 `assets/templates/mc_simulation.py`。
-- **核心章结构**：研究问题与数据字典 → 数据来源/许可/抽样方式/缺失与清洗日志 → 探索性分析（Table 1 与分布图）→ 模型选择、假设与严格切分 → 估计/预测结果（效应量 + SE + 置信区间）→ 分模型诊断、稳健性检验与推断局限。
-- **抽样决定结论强度**：概率抽样才能谈总体推断，便利样本只能谈样本内描述与探索性关联，具体处置见第 6 节。
+## 1. Core positioning and chapter blueprint
+- **Positioning**: **an answerable statistical question + lawful real/public data (or an explicitly declared Monte Carlo simulation study) + exploratory analysis + a reasonable model and baseline + assumption diagnostics and uncertainty quantification**.
+- **Triage first: parameter inference or predictive evaluation.** If the concluding sentence is "for each one-unit increase in X, Y changes on average by how much", it is parameter inference, and the focus is standard errors, intervals and heteroskedasticity; if the concluding sentence is "how accurately does the model predict new samples", it is predictive evaluation, and the focus is splitting, preprocessing leakage and calibration. The two workflows must not be mixed: using $R^2$ to talk about effects in a prediction task, or AUC to talk about accuracy in an inference task, both answer the wrong question.
+- **Directly adaptable skeletons**: for parameter inference, `assets/templates/heteroskedastic_regression.py` (OLS / conventional SE / HC3, BP and Cook, automatic three-line table, coverage simulation); for predictive evaluation, `assets/templates/leakage_safe_classification.py` (stratified/grouped/time-ordered splits, in-fold Pipeline, threshold selection on a validation set and a calibration table); for simulation studies, `assets/templates/mc_simulation.py`.
+- **Core chapter structure**: research question and data dictionary → data source / license / sampling method / missingness and cleaning log → exploratory analysis (Table 1 and distribution plots) → model choice, assumptions and strict splitting → estimation/prediction results (effect size + SE + confidence interval) → model-specific diagnostics, robustness checks and limits of inference.
+- **Sampling determines the strength of conclusions**: only probability sampling supports inference about a population; a convenience sample supports only within-sample description and exploratory associations. See §6 for how to handle it.
 
-## 2. 分模型必查诊断速查表
-| 模型类型 | 必查假设与诊断指标 | 常见错误 / 红线 |
+## 2. Quick reference: required diagnostics by model
+| Model type | Required assumptions and diagnostics | Common errors / red lines |
 |---|---|---|
-| **多元线性回归** | 线性关系、残差正态性（Q–Q 图）、同方差性（残差 vs. 拟合值 / Breusch–Pagan）、多重共线性（VIF）、强影响点（Cook 距离） | 忽视异方差直接用普通 OLS 标准误；只看 $R^2$ 不看残差图；已检出异方差却不报 HC3 |
-| **Logistic / 分类模型** | 类别比例、混淆矩阵、ROC-AUC 与 **PR-AUC / F1 / 召回率**、概率校准度（Brier 分数 / 校准曲线）、完全分离检查 | 类别不平衡时只报准确率（Accuracy）；测试集参与 SMOTE 或标准化 |
-| **时间序列模型** | 平稳性检验（ADF/KPSS）、自相关/偏自相关（ACF/PACF）、残差白噪声检验（Ljung–Box）、**按时间顺序滚动切分** | 随机打乱划分训练/测试集导致未来信息泄漏 |
-| **蒙特卡洛模拟** | 明确数据生成机制（DGP）、固定随机种子、重复次数 $B$（通常 $\ge 1000$）、偏差（Bias）、均方误差（MSE）、覆盖率与**蒙特卡洛标准误（MCSE）** | 用模拟显著性宣称“现实世界规律成立”；不报 $B$ 与种子 |
+| **Multiple linear regression** | Linearity, normality of residuals (Q–Q plot), homoskedasticity (residuals vs. fitted values / Breusch–Pagan), multicollinearity (VIF), influential points (Cook's distance) | Ignoring heteroskedasticity and using ordinary OLS standard errors; looking only at $R^2$ and not at residual plots; detecting heteroskedasticity but not reporting HC3 |
+| **Logistic / classification models** | Class proportions, confusion matrix, ROC-AUC and **PR-AUC / F1 / recall**, probability calibration (Brier score / calibration curve), check for complete separation | Reporting only accuracy under class imbalance; letting the test set take part in SMOTE or standardization |
+| **Time series models** | Stationarity tests (ADF/KPSS), autocorrelation/partial autocorrelation (ACF/PACF), residual white-noise test (Ljung–Box), **rolling splits in time order** | Randomly shuffling the train/test split, leaking future information |
+| **Monte Carlo simulation** | Explicit data-generating process (DGP), fixed random seed, number of replications $B$ (usually $\ge 1000$), bias, mean squared error (MSE), coverage and **Monte Carlo standard error (MCSE)** | Using simulated significance to claim "a real-world law holds"; not reporting $B$ and the seed |
 
-## 3. SPSS / R / Python 原始输出转学术三线表规范
-- **严禁直接截图软件原始输出贴入正文**（如 SPSS 灰底多列框、R 的 `summary()` 等宽控制台截图）。
-- 整理为学术三线表时须保留：**变量名（含分类变量参照组说明）、估计系数/比值比（OR）、标准误（SE）、95% 置信区间、$p$ 值（如 $<0.001$ 统一精度）、样本量 $n$ 与拟合优度指标**。
-- 常见软件踩坑提示：核对分类变量的**基准参照组（Reference Level）**；确认检验默认是双侧还是单侧；若在 R/Python 中做管道预处理，确保缩放/缺失填补放在交叉验证折内（如 `Pipeline` / `recipes`）。
+## 3. Converting raw SPSS / R / Python output into academic three-line tables (三线表)
+- **Never paste screenshots of raw software output into the main text** (e.g. SPSS gray-background multi-column boxes, monospaced console screenshots of R's `summary()`).
+- When reorganizing into an academic three-line table, keep: **variable names (including the reference group of categorical variables), estimated coefficients / odds ratios (OR), standard errors (SE), 95% confidence intervals, $p$ values (with a uniform precision, e.g. $<0.001$), sample size $n$ and goodness-of-fit indicators**.
+- Common software pitfalls: check the **reference level** of categorical variables; confirm whether the test defaults to two-sided or one-sided; when preprocessing in a pipeline in R/Python, make sure scaling/imputation happens inside the cross-validation folds (e.g. `Pipeline` / `recipes`).
 
-## 4. 最低成果、常见坑与答辩要点
-- **最低成果**：完整数据字典、可复现清洗与建模代码（无环境时标明**未运行**）、合理基线模型、关键假设检验与诊断图/表、效应量或置信区间、诚实的推断边界说明。
-- **常见翻车点**：① **数据泄漏**（划分前做标准化/填补/特征筛选）；② 把观察性数据的回归显著直接写成“因果关系”；③ 误读 $p$ 值（当成“原假设为真的概率”或“效应很大”）；④ 类别不平衡只报准确率；⑤ 用模拟数据冒充真实社会调查。
-- **答辩要点**：解释样本代表性与外推风险、每条模型假设若被违背会怎样、换用替代模型结论是否稳健、置信区间如何解读。
+## 4. Minimum deliverables, common pitfalls and defense points
+- **Minimum deliverables**: a complete data dictionary, reproducible cleaning and modeling code (labeled **not run** if there is no environment), a reasonable baseline model, tests of key assumptions with diagnostic plots/tables, effect sizes or confidence intervals, and an honest statement of the limits of inference.
+- **Common failure points**: ① **data leakage** (standardizing / imputing / selecting features before the split); ② writing regression significance on observational data directly as "a causal relationship"; ③ misreading the $p$ value (as "the probability the null hypothesis is true" or "the effect is large"); ④ reporting only accuracy under class imbalance; ⑤ passing simulated data off as a real social survey.
+- **Defense points**: explain sample representativeness and extrapolation risk, what happens if each model assumption is violated, whether the conclusion is robust to an alternative model, and how to interpret a confidence interval.
 
-## 5. 均衡难度题目库（L2 默认）与合法数据源
+## 5. Balanced-difficulty topic bank (L2 default) and lawful data sources
 
-### 一、回归分析与诊断（公开数据）
-1. 基于公开数据的多元线性回归建模、多重共线性诊断与 Ridge/Lasso 正则化比较
-2. 异方差与异常值存在条件下 OLS、加权最小二乘（WLS）与稳健回归（Huber）的估计对比
-3. Logistic 回归在二分类问题中的参数解释、ROC/PR 评估与校准度检验
+### I. Regression analysis and diagnostics (public data)
+1. Multiple linear regression modeling on public data, multicollinearity diagnostics, and comparison of Ridge/Lasso regularization
+2. Comparison of OLS, weighted least squares (WLS) and robust regression (Huber) estimates in the presence of heteroskedasticity and outliers
+3. Parameter interpretation, ROC/PR evaluation and calibration testing of logistic regression for binary classification
 
-### 二、类别不平衡、分类与预测评估
-4. 类别不平衡条件下重采样（SMOTE/欠采样）与代价敏感学习对分类模型性能的影响比较
-5. 树模型基线（决策树、随机森林）与线性模型在表格公开数据上的预测误差与可解释性对比（严格交叉验证）
+### II. Class imbalance, classification and predictive evaluation
+4. Comparison of the effects of resampling (SMOTE/undersampling) and cost-sensitive learning on classifier performance under class imbalance
+5. Tree-model baselines (decision tree, random forest) vs. linear models on public tabular data: prediction error and interpretability (with strict cross-validation)
 
-### 三、蒙特卡洛模拟研究（无外部数据依赖，极易控制可行性）
-6. 小样本与偏态分布下不同总体均值置信区间（$t$ 区间、Bootstrap 百分位/BCa）覆盖率与宽度的模拟比较
-7. 不同缺失机制（MCAR / MAR）下均值填补、回归填补与多重填补对参数估计偏差的模拟研究
-8. 多重假设检验中 Bonferroni、Holm 与 Benjamini–Hochberg（FDR）方法对第一类错误与检验功效的模拟比较
-9. 非正态与方差不齐条件下单因素 ANOVA 与 Kruskal–Wallis 检验功效的蒙特卡洛比较
+### III. Monte Carlo simulation studies (no external data dependence; feasibility is very easy to control)
+6. Simulation comparison of coverage and width of confidence intervals for a population mean ($t$ interval, bootstrap percentile/BCa) under small samples and skewed distributions
+7. Simulation study of the bias in parameter estimates from mean imputation, regression imputation and multiple imputation under different missingness mechanisms (MCAR / MAR)
+8. Simulation comparison of Type I error and power of the Bonferroni, Holm and Benjamini–Hochberg (FDR) methods in multiple hypothesis testing
+9. Monte Carlo comparison of the power of one-way ANOVA and the Kruskal–Wallis test under non-normality and unequal variances
 
-### 四、时间序列与非参数方法
-10. 基于公开经济/气象时间序列的季节性分解、ARIMA 与指数平滑（ETS）滚动预测基线比较
-11. 核密度估计中不同窗宽选择方法（Silverman 拇指法则 vs. 交叉验证）对分布拟合误差的影响分析
-12. 基于公开生存数据的 Kaplan–Meier 估计与 Cox 比例风险模型假设检验及应用
+### IV. Time series and nonparametric methods
+10. Seasonal decomposition, and rolling-forecast baseline comparison of ARIMA and exponential smoothing (ETS), on public economic/meteorological time series
+11. Effect of bandwidth selection methods (Silverman's rule of thumb vs. cross-validation) on distribution-fitting error in kernel density estimation
+12. Kaplan–Meier estimation and assumption tests and application of the Cox proportional hazards model on public survival data
 
-### 五、弱数据 / 便利样本（须按第 6 节处理）
+### V. Weak data / convenience samples (must be handled per §6)
 
-13. 便利样本问卷下某量表的信效度检验与关联探索（明确不外推，含剔除可疑子样本的敏感性分析）
-14. 便利样本与公开数据在同一研究问题上的结论一致性比较（方法学讨论，重点在偏差来源分析）
+13. Reliability and validity testing of a scale and exploration of associations from a convenience-sample questionnaire (explicitly no extrapolation, with a sensitivity analysis that removes suspicious subsamples)
+14. Comparing the consistency of conclusions from a convenience sample and public data on the same research question (a methodological discussion focused on analyzing sources of bias)
 
-### 六、贝叶斯与层次模型（模拟研究为主，可行性最好）
+### VI. Bayesian and hierarchical models (mainly simulation studies; best feasibility)
 
-15. 二项比例的贝叶斯估计：先验敏感性、可信区间与频率派区间覆盖率的模拟比较（报告 $B$ 与 MCSE）
-16. 分层线性模型（随机截距）与完全合并、完全不合并回归的收缩效应比较（可用模拟 DGP 或公开的分组数据）
-17. MCMC 收敛诊断演示：迹图、$\hat R$ 与有效样本量在简单共轭/非共轭模型上的表现与误用
+15. Bayesian estimation of a binomial proportion: prior sensitivity, and simulation comparison of credible intervals vs. frequentist interval coverage (report $B$ and MCSE)
+16. Shrinkage in hierarchical linear models (random intercept) compared with complete pooling and no pooling (using a simulated DGP or public grouped data)
+17. Demonstration of MCMC convergence diagnostics: behavior and misuse of trace plots, $\hat R$ and effective sample size on simple conjugate/non-conjugate models
 
-### 七、因果推断（观察性数据，须先过识别假设）
+### VII. Causal inference (observational data; identification assumptions must be passed first)
 
-18. 倾向得分匹配与逆概率加权：协变量平衡诊断（标准化均值差）与估计偏差的模拟研究
-19. 双重差分（DID）的平行趋势检验，以及假设被违背时的偏差模拟（构造有预趋势的 DGP）
-20. 工具变量法的弱工具问题：第一阶段 $F$ 统计量与估计偏差、置信区间覆盖率的模拟
+18. Propensity score matching and inverse probability weighting: simulation study of covariate balance diagnostics (standardized mean differences) and estimation bias
+19. The parallel-trends test for difference-in-differences (DID), and bias simulation when the assumption is violated (constructing a DGP with pre-trends)
+20. The weak-instrument problem in instrumental variables: simulation of the first-stage $F$ statistic against estimation bias and confidence-interval coverage
 
-> 七类题目都要求把**识别假设**写在最前面：观察性数据只能给出"在某组假设下"的因果估计，不能只凭显著 $p$ 值宣称因果。无真实数据时用模拟 DGP，并明确声明为模拟研究。
+> All seven categories require the **identification assumptions** to be stated up front: observational data can only give causal estimates "under a given set of assumptions", and causality must never be claimed on a significant $p$ value alone. Without real data, use a simulated DGP and explicitly declare the work a simulation study.
 
-### 常用合法公开数据源（须记录下载日期与许可协议）
-- **国内官方**：国家统计局（年度/季度宏观数据）、中国气象数据网公开集、各地政府数据开放平台。
-- **国际标准公开库**：UCI Machine Learning Repository、Kaggle（核对 CC0/MIT/公开许可）、World Bank Open Data、R/Python 内置经典教学数据集（如 `statsmodels`、`scikit-learn`、`ISLR` 配套数据，适合方法对比与诊断演示）。
+### Common lawful public data sources (record download date and license)
+- **Chinese official sources**: National Bureau of Statistics of China (国家统计局; annual/quarterly macro data), public datasets from the China Meteorological Data Service (中国气象数据网), and local government open-data platforms (政府数据开放平台).
+- **International standard public repositories**: UCI Machine Learning Repository, Kaggle (check for CC0/MIT/open licenses), World Bank Open Data, classic teaching datasets built into R/Python (e.g. data shipped with `statsmodels`, `scikit-learn`, `ISLR`; suitable for method comparison and diagnostic demonstrations).
 
-## 6. 真实但弱的便利样本数据：能做什么、不能做什么
+## 6. Real but weak convenience-sample data: what can and cannot be done
 
-本科统计论文最常见的第三种情况既不是"没有数据"，也不是"规范的公开数据"，而是**学生自己发的便利样本问卷**（同学、亲友、网络滚雪球）。它不同于伪造，也不能按概率抽样来写。
+The third most common situation in undergraduate statistics theses is neither "no data" nor "well-documented public data", but **a convenience-sample questionnaire the student distributed themselves** (classmates, friends and family, online snowballing). It is not fabrication, but it cannot be written up as probability sampling either.
 
-### 6.1 判定
+### 6.1 Criteria
 
-满足任一条即属弱数据：非概率抽样；响应率无法计算或极低；样本构成与目标总体在关键变量上明显不同（如年级、性别、专业分布）；同一人重复填写无法排除。
+The data are weak if any one of these holds: non-probability sampling; the response rate cannot be computed or is extremely low; the sample composition differs markedly from the target population on key variables (e.g. distribution of year, gender, major); repeated responses by the same person cannot be ruled out.
 
-### 6.2 允许与禁止
+### 6.2 Allowed and forbidden
 
-| 可以做 | 不可以做 |
+| Allowed | Forbidden |
 |---|---|
-| 描述性统计与分布展示（明确限于本样本） | 推断总体比例（"我校 68% 的学生……"） |
-| 量表信效度分析（Cronbach $\alpha$、探索性因子分析） | 因果结论 |
-| 变量间关联的探索性分析（给效应量与置信区间，标注探索性） | 把 $p<0.05$ 写成"证明了" |
-| 把某个统计方法应用在这份数据上（方法演示） | 声称样本具有代表性 |
-| 与公开数据或既有文献的对照讨论 | 用样本量反推总体特征 |
+| Descriptive statistics and distributions (explicitly limited to this sample) | Inferring population proportions ("68% of students at our university …") |
+| Scale reliability and validity analysis (Cronbach's $\alpha$, exploratory factor analysis) | Causal conclusions |
+| Exploratory analysis of associations between variables (with effect sizes and confidence intervals, labeled exploratory) | Writing $p<0.05$ as "proved" |
+| Applying a statistical method to these data (method demonstration) | Claiming the sample is representative |
+| Discussion against public data or existing literature | Back-inferring population characteristics from the sample size |
 
-### 6.3 必须报告
+### 6.3 Must report
 
-抽样方式（怎么找到人）、发放/回收/有效份数、响应率（或说明为何无法计算）、样本构成与目标总体的偏差、缺失与无效问卷的处理规则、知情同意与伦理。
+Sampling method (how respondents were reached), numbers distributed / returned / valid, response rate (or why it cannot be computed), the deviation of the sample composition from the target population, rules for handling missing and invalid questionnaires, and informed consent and ethics.
 
-### 6.4 三条补救
+### 6.4 Three remedies
 
-**事后分层加权**：仅在已知总体分布（如各年级人数）时可做，并说明加权后有效样本量下降、方差变大。**敏感性分析**：剔除可疑子样本（如全部来自同一院系）后重跑主分析，看结论是否翻转。**重新定位**：把论文从"调查研究"改为"某方法在便利样本上的应用与局限"，结论写成探索性发现。
+**Post-stratification weighting**: only when the population distribution is known (e.g. headcount per year); state that weighting lowers the effective sample size and increases variance. **Sensitivity analysis**: rerun the main analysis after removing suspicious subsamples (e.g. all from one department) and see whether the conclusion flips. **Repositioning**: reframe the thesis from "survey research" to "application and limitations of a method on a convenience sample", with conclusions written as exploratory findings.
 
-### 6.5 措辞对照
+### 6.5 Wording contrast
 
-反例："调查显示，我校 68% 的大学生存在轻度焦虑。"正例："在本便利样本（$n=132$，回收率无法计算，女生占 71%）中，量表得分均值为……；由于抽样为非概率抽样，该结果不能外推到全校学生，仅作为方法应用的示例。"
+Bad: "The survey shows that 68% of students at our university have mild anxiety." (调查显示，我校 68% 的大学生存在轻度焦虑。) Good: "In this convenience sample ($n=132$; response rate cannot be computed; 71% female), the mean scale score is …; because sampling was non-probabilistic, the result cannot be extrapolated to all students at the university and serves only as an example of applying the method." (在本便利样本（$n=132$，回收率无法计算，女生占 71%）中，量表得分均值为……；由于抽样为非概率抽样，该结果不能外推到全校学生，仅作为方法应用的示例。)
 
-### 6.6 与伪造的界限
+### 6.6 The line between weak data and fabrication
 
-真实但质量低的数据**不是伪造**，如实报告即可；把便利样本写成"随机抽取 300 名学生"才是学术不端。若学生已经虚构了样本，按 `references/core/quality-and-methods.md` 的 `fabricated` 处理，不得帮忙圆场。
+Real but low-quality data **are not fabrication**; reporting them truthfully is enough. Writing a convenience sample up as "300 students were randomly selected" is academic misconduct. If the student has already invented a sample, handle it as `fabricated` per `references/core/quality-and-methods.md`, and never help cover it up.

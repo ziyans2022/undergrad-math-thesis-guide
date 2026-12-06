@@ -1,35 +1,37 @@
-# 实验、算法与数据分析工作流
+# Experiment, Algorithm and Data Analysis Workflow
 
-## 1. 先区分“设计方案”与“实际执行”
-- 有真实数据文件时：先核查文件、字段、缺失值、来源与许可。
-- 无数据时：提供完整实验/采集方案或**醒目标注的模拟设计**，绝不编造实测数据或问卷样本。
-- 有代码执行环境时：实际运行并记录环境/版本、输入参数、随机种子、输出、异常与限制；无执行环境时，提供可复现代码并醒目标注**未运行**，绝不报告虚构耗时、迭代次数或 $p$ 值。
+## 1. First distinguish "design plan" from "actual execution"
+- With a real data file: first check the file, fields, missing values, source and license.
+- Without data: provide a complete experiment/collection plan or a **prominently labeled simulation design**, and never invent measured data or questionnaire samples.
+- With a code execution environment: actually run it and record the environment/versions, input parameters, random seed, output, anomalies and limitations; without one, provide reproducible code prominently labeled **not run**, and never report invented timings, iteration counts or $p$ values.
 
-## 2. 分专业实验底线
-- **信计**：统一测试算例、初值/区间、浮点精度、停止准则与最大迭代预算；除迭代步数外同步统计函数/导数求值次数与经验收敛阶（EOC）；必须包含至少 1 个边界或失败用例的数学解释。
-- **统计**：明确估计目标、样本与缺失机制；预测任务**先划分训练/测试集（时间序列按时间切分），再仅在训练集上拟合标准化/填补/特征选择**，杜绝数据泄漏；报告效应量、标准误/置信区间与假设诊断，禁止把相关性直接写成因果。
-- **师范**：无授权课堂数据时只做教学设计与预期评价方案；有真实授权实施时，报告样本、测评工具、信效度、实施程序、审批权限与混杂因素（联动 `references/majors/statistics.md`）。
+## 2. Experimental minimums by major
+- **Information and computing science**: unify the test problems, initial values/intervals, floating-point precision, stopping criterion and maximum iteration budget; besides iteration counts, also count function/derivative evaluations and the empirical order of convergence (EOC); include a mathematical explanation of at least 1 boundary or failure case.
+- **Statistics**: state the estimation target, the sample and the missingness mechanism; for prediction tasks, **split train/test first (time series split by time), then fit standardization/imputation/feature selection on the training set only**, ruling out data leakage; report effect sizes, standard errors/confidence intervals and assumption diagnostics, and never write correlation directly as causation.
+- **Math teacher education**: without authorized classroom data, do only the lesson design and an expected-evaluation plan; with real authorized implementation, report the sample, assessment instruments, reliability and validity, implementation procedure, approval and authorization, and confounding factors (linking `references/majors/statistics.md`).
 
-## 3. 实验与数据分析标准表格模板
+## 3. Standard table templates for experiments and data analysis
 
-### A. 统计前置：数据字典与描述性统计表（Table 1）模板
-| 变量名 | 类型 | 单位 / 编码（含参照组） | 缺失率 | 均值±标准差 或 中位数 [IQR] / 频数 (%) | 清洗规则 |
+Cells marked `[not run]` are to be filled only from actual script output; in Chinese output write them as `[未运行]`. Translate the column headers into Chinese for Chinese output.
+
+### A. Statistics prerequisite: data dictionary and descriptive statistics table (Table 1) template
+| Variable | Type | Unit / coding (incl. reference group) | Missing rate | Mean ± SD or median [IQR] / count (%) | Cleaning rule |
 |---|---|---|---:|---|---|
-| `y`（目标变量） | 连续 / 二分类 | 如 `0=否(参照), 1=是` | `[待统计]` | `[待运行]` | 保留原值 / 删除缺失 |
+| `y` (target variable) | Continuous / binary | e.g. `0=no (reference), 1=yes` | `[not run]` | `[not run]` | Keep raw value / drop missing |
 
-### B. 信计：算法公平对比表模板（三线表）
-| 算法 | 初值 / 参数 | 停止准则 | 真误差 / 误差上界 | 是否达到目标 $10^{-10}$ | 达标步数 / 求值 | EOC | 耗时中位数 | 状态 / 停止原因 |
+### B. Information and computing science: fair algorithm comparison table template (three-line table)
+| Algorithm | Initial value / parameters | Stopping criterion | True error / error bound | Target $10^{-10}$ reached? | Steps / evaluations to target | EOC | Median time | Status / stop reason |
 |---|---|---|---|---:|---:|---:|---:|---|
-| 二分法（基线） | $[1,2]$ | 区间半宽 $<10^{-10}$ | `[待运行]` | `[待运行]` | `[待运行]` | ≈1 | `[待运行]` | 收敛 / bracket_tol |
-| Newton 法 | $x_0=1.0$ | $|f(x)|<10^{-10}$ | `[待运行]` | `[待运行]` | `[待运行]` | ≈2 | `[待运行]` | 收敛 / residual_tol |
-| Newton 法（失败例） | $x_0=0.0$ | 同上 | — | 否 | — | — | — | singular / 导数奇异 |
+| Bisection (baseline) | $[1,2]$ | Interval half-width $<10^{-10}$ | `[not run]` | `[not run]` | `[not run]` | ≈1 | `[not run]` | converged / bracket_tol |
+| Newton's method | $x_0=1.0$ | $|f(x)|<10^{-10}$ | `[not run]` | `[not run]` | `[not run]` | ≈2 | `[not run]` | converged / residual_tol |
+| Newton's method (failure case) | $x_0=0.0$ | Same as above | — | No | — | — | — | singular / singular derivative |
 
-> 状态列写 `converged` 不代表达标；真误差、误差上界与"是否达到目标"必须分列，跨方法比精度只看同一目标下的达标成本。
+> A status column saying `converged` does not mean the target was reached; true error, error bound and "target reached?" must be separate columns, and accuracy across methods is compared only by the cost of reaching the same target.
 
-### C. 统计：回归 / 推断结果报告模板（三线表）
-| 变量 / 模型 | 估计值（效应量 / OR） | 普通 SE | HC3 稳健 SE | 95% 置信区间 | $p$ 值 | 诊断备注（VIF / BP / Cook / 校准） |
+### C. Statistics: regression / inference results reporting template (three-line table)
+| Variable / model | Estimate (effect size / OR) | Conventional SE | HC3 robust SE | 95% confidence interval | $p$ value | Diagnostic notes (VIF / BP / Cook / calibration) |
 |---|---:|---:|---:|---|---:|---|
-| 截距 / 特征 X | `[待运行]` | `[待运行]` | `[待运行]` | `[待运行]` | `[待运行]` | 如 VIF < 5；BP $p<0.05$ 时以 HC3 为主 |
+| Intercept / feature X | `[not run]` | `[not run]` | `[not run]` | `[not run]` | `[not run]` | e.g. VIF < 5; rely on HC3 when BP $p<0.05$ |
 
-### D. 实验报告标准六步结构
-1. **实验问题与假设** → 2. **数据 / 算例来源与生成机制**（真实/公开/模拟；种子与许可）→ 3. **对比方法与公平协议** → 4. **实际运行结果或 `[未运行]` 预期表格框架** → 5. **误差 / 诊断 / 失败案例分析与局限** → 6. **可复现步骤**（依赖版本、命令、种子）。
+### D. Standard six-step structure of an experiment report
+1. **Experimental question and hypotheses** → 2. **Source and generating mechanism of data / test problems** (real / public / simulated; seed and license) → 3. **Methods compared and the fair-comparison protocol** → 4. **Actual results, or a `[未运行]` / `[not run]` expected table frame** → 5. **Error / diagnostics / failure-case analysis and limitations** → 6. **Reproduction steps** (dependency versions, commands, seeds).

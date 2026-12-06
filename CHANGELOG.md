@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v2.8
+- **Skill content translated to English**: `SKILL.md`, every file in `references/core/`, `references/majors/`, `references/workflows/`, and `examples/worked-cases.md` are now written in English, with all structure, tables, numbering, paths, code, LaTeX, script flags and status labels preserved. Chinese terms that students and schools use (e.g. opening report (开题报告), three-line table (三线表), teaching practicum (教育实习)) are kept in parentheses on first use; Chinese caption, abstract and placeholder strings that illustrate Chinese thesis conventions or that `scripts/quality_gate.py` parses (`[未运行]`, `[待核验]`, `图3.1`, `## 摘要`, …) are kept literally.
+- **Replies and thesis output still follow the user's input language**: an explicit language rule now sits at the top of `SKILL.md` (detect the language of the latest message; reply and write all thesis content in it unless asked otherwise; use standard Chinese mathematical terminology and Chinese thesis conventions when replying in Chinese). `references/core/language-and-english-writing.md` now covers Chinese-output conventions (structure, abstract length, numbering, captions and references, GB/T 7714, terminology, wording) alongside the English ones.
+- **Chinese trigger terms kept in the description**: the `SKILL.md` description is English first, followed by a list of Chinese trigger phrases (本科数学毕业论文、数学师范论文、信计毕设、统计毕业论文、开题报告、文献综述、证明检查、答辩, …).
+- README updated to say that skill content is English and replies follow the user's input language.
+
 ## v2.7
 - **中英文兼容 / Bilingual**：按用户输入的语言决定回复与论文输出语言（中文输入出中文，英文输入出英文；用户明确指定时以指定为准）。新增 `references/core/language-and-english-writing.md`（语言协议、英文论文结构、定理环境、交叉引用、引文体例、数学英语写法、双语交付与术语表）。`SKILL.md` 描述改为中英双语，执行协议新增第 0 步“确定语言”。
 - **基础数学证明与生成**：新增 `references/workflows/proof-and-generation.md`，覆盖证明构造（命题校准、按命题类型选路线、引理分解、反例并行搜索、输出格式、可选 SymPy/Sage/Lean 核对）与内容生成（例子、反例、特殊情形、推广、等价刻画、多证法、习题，及生成后质量门）。任何专业的证明任务都走此工作流，不限于数学师范；新增 `generation` 任务路由。`pure-mathematics.md` 题库从 14 题扩到 30 题（抽象代数、几何拓扑、实/复/泛函分析、组合图论、概率）。

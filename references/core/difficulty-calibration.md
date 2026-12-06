@@ -1,31 +1,31 @@
-# 难度校准与硬性可行性（启发式，非学校标准）
+# Difficulty Calibration and Hard Feasibility (heuristic, not a school standard)
 
-对具体研究方案分别给 1–5 的整数分（1 最易，5 最难）。**注意**：`independence` 衡量的是**能力缺口**（分数越高代表学生目前越难独立完成，风险越高）。评估时必须先查硬性可行性，再算五维分，并对所有 $\ge 4$ 的高分项给出降难解释。
+Give the concrete research plan an integer score of 1–5 on each dimension (1 easiest, 5 hardest). **Note**: `independence` measures the **ability gap** (a higher score means the student is currently less able to complete the work independently, i.e. higher risk). When assessing, always check hard feasibility first, then compute the five-dimension score, and give a difficulty-reduction explanation for every dimension scored $\ge 4$.
 
-## 1. 五维评分锚点
-| 维度 | key | 权重 | 1 分（容易） | 3 分（中等） | 5 分（高风险） |
+## 1. Five-dimension scoring anchors
+| Dimension | key | Weight | 1 (easy) | 3 (medium) | 5 (high risk) |
 |---|---|---:|---|---|---|
-| 知识门槛 | `knowledge` | 25% | 已学过核心教材 | 需自学一门专题/工具 | 依赖研究生级理论 |
-| 材料获取 | `materials` | 20% | 已有公开材料/纯理论 | 需整理、申请或清洗 | 无可靠合法获取路径 |
-| 方法复杂度 | `methods` | 20% | 直接推导或单一基础法 | 多方法对比或标准建模 | 尚未掌握的复杂方法 |
-| 周期工作量 | `workload` | 20% | 1 周内可完成核心工作 | 3–6 周分阶段可完成 | 超出剩余答辩周期 |
-| 独立能力缺口 | `independence` | 15% | 能独立复现并讲清原理 | 需分步辅导才能推进 | 目前难以独立完成 |
+| Knowledge threshold | `knowledge` | 25% | Core textbooks already studied | Must self-study one special topic/tool | Depends on graduate-level theory |
+| Materials access | `materials` | 20% | Public materials already available / purely theoretical | Needs organizing, applying for, or cleaning | No reliable, lawful way to obtain |
+| Method complexity | `methods` | 20% | Direct derivation or a single basic method | Multi-method comparison or standard modeling | Complex methods not yet mastered |
+| Time and workload | `workload` | 20% | Core work can be done within 1 week | Can be done in stages over 3–6 weeks | Exceeds the time left before the defense |
+| Independence gap | `independence` | 15% | Can reproduce independently and explain the principles | Needs step-by-step coaching to progress | Currently hard to complete independently |
 
-加权公式：
+Weighted formula:
 $$D = 0.25k + 0.20m + 0.20a + 0.20w + 0.15i$$
 
-- **L1 `[1.00, 1.80)`**：基础偏易（需补充分析深度或比较维度，避免流于纯教案/课后习题汇总）。
-- **L2 `[1.80, 3.00)`**：**普通本科均衡默认**（推荐大多数学生优先落在此区间）。
-- **L3 `[3.00, 4.00)`**：挑战型（仅在学生基础扎实、时间充裕且通过最小验证任务时推荐）。
-- **L4 `[4.00, 5.00]`**：高风险研究型（本科毕业论文默认不建议，须收缩范围）。
-- 边界值归入较高等级；未知关键输入时标注**暂定分与假设**，不给伪精确评分。可用 `scripts/quality_gate.py difficulty` 复算。
+- **L1 `[1.00, 1.80)`**: basic, on the easy side (add analytical depth or comparison dimensions; avoid ending up as a mere lesson plan or a compilation of textbook exercises).
+- **L2 `[1.80, 3.00)`**: **balanced default for ordinary undergraduates** (most students should aim for this range first).
+- **L3 `[3.00, 4.00)`**: challenging (recommend only when the student has a solid foundation, ample time, and has passed a minimal validation task).
+- **L4 `[4.00, 5.00]`**: high-risk research level (not recommended by default for an undergraduate thesis; the scope must be narrowed).
+- Boundary values go to the higher level; when key inputs are unknown, label the **provisional score and assumptions** and do not give a falsely precise score. Recompute with `scripts/quality_gate.py difficulty`.
 
-## 2. 硬性可行性门禁（优先于加权分）
-以下任一情形触发 `blocked`（或材料待确认时标 `unknown`），**五维均分再低也不能覆盖硬阻塞**：
-- 核心数据无法合法取得，或涉及未获授权的未成年人/学生课堂实验。
-- 核心命题在剩余周期内无法完成证明，且没有可退守的特殊情形。
-- 必需的计算环境、软件或原始文献完全不可获取。
+## 2. Hard feasibility gate (takes precedence over the weighted score)
+Any one of the following triggers `blocked` (or `unknown` while materials are awaiting confirmation); **no matter how low the five-dimension average, it cannot override a hard block**:
+- The core data cannot be obtained lawfully, or the work involves unauthorized experiments on minors / students in class.
+- The core proposition cannot be proved within the remaining time, and there is no special case to fall back on.
+- The required computing environment, software or original literature is completely unobtainable.
 
-## 3. 降难与升级策略
-- **能力/时间不足时**：优先①收缩对象范围（如一般维度 → 2–3 维，一般区间 → 闭区间）；②降低数据依赖（真实调查 → 公开数据或模拟对照）；③用成熟方法做清晰对比，不追求原创定理。
-- **能力充裕时**：在 L2 最小成果之上附带 **1 个可选升级点**（如增加边界反例族、补一种对比算法、增加稳健性检验）。
+## 3. Difficulty reduction and upgrade strategies
+- **When ability/time is insufficient**: prefer ① narrowing the object's scope (e.g. general dimension → 2–3 dimensions, general interval → closed interval); ② reducing data dependence (real survey → public data or a simulation comparison); ③ a clear comparison using mature methods, without chasing an original theorem.
+- **When ability is ample**: on top of the L2 minimum deliverable, attach **1 optional upgrade point** (e.g. add a family of boundary counterexamples, add one comparison algorithm, add a robustness check).
