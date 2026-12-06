@@ -2,8 +2,6 @@
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh) plugin that registers the **`undergrad-math-thesis-guide`** skill, version **v2.6.1**, from this repository.
 
-本插件把 undergrad-math-thesis-guide 技能（v2.6.1）注册到 DeepSeek Harness：面向数学师范、信计、统计与基础数学专业的本科毕业论文导师，从选题一直到答辩。
-
 ## What it does
 
 On load, the plugin reads `skills/undergrad-math-thesis-guide/SKILL.md` and registers it on the dsh skill registry (`ctx.skills.register`). The skill then appears in every session's skill catalog and can be invoked by describing a thesis task or by name. The bundled `references/`, `examples/`, `assets/templates/` and `scripts/` stay on disk next to `SKILL.md` and are read on demand through the skill's resource base.
