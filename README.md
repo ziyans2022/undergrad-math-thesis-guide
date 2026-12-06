@@ -1,8 +1,6 @@
 # Undergraduate Mathematics Thesis Guide · v2.7
 
-**English** | [简体中文](README.zh-CN.md)
-
-An agent skill (`undergrad-math-thesis-guide`) that supervises undergraduate mathematics theses. **Bilingual: the language of the user's input decides the reply and thesis language** (Chinese in, Chinese out; English in, English out). It covers **math education, information and computing science, statistics, and pure and applied mathematics**, with a dedicated proof-construction and content-generation workflow (examples, counterexamples, generalizations, multiple proofs) usable from every track. The entry point is `SKILL.md`, which loads files from `references/` on demand through a task-to-dependency matrix (only 2–3 files per turn).
+An agent skill (`undergrad-math-thesis-guide`) that supervises undergraduate mathematics theses. **Bilingual: the language of the user's input decides the reply and thesis language** (Chinese in, Chinese out; English in, English out). It covers **every area of undergraduate mathematics**: analysis, algebra, geometry and topology, number theory, combinatorics, differential equations, probability and statistics, numerical and scientific computing, optimization, mathematical modeling and mathematics education, with a dedicated proof-construction and content-generation workflow (examples, counterexamples, generalizations, multiple proofs) usable from every track. The entry point is `SKILL.md`, which loads files from `references/` on demand through a task-to-dependency matrix (only 2–3 files per turn).
 
 ## Repository layout
 - `SKILL.md`: entry point, anti-ghostwriting scaffold, routing and cross-track linkage, on-demand loading matrix, and a standard project handoff card.

@@ -5,7 +5,7 @@
 - **基础数学证明与生成**：新增 `references/workflows/proof-and-generation.md`，覆盖证明构造（命题校准、按命题类型选路线、引理分解、反例并行搜索、输出格式、可选 SymPy/Sage/Lean 核对）与内容生成（例子、反例、特殊情形、推广、等价刻画、多证法、习题，及生成后质量门）。任何专业的证明任务都走此工作流，不限于数学师范；新增 `generation` 任务路由。`pure-mathematics.md` 题库从 14 题扩到 30 题（抽象代数、几何拓扑、实/复/泛函分析、组合图论、概率）。
 - **`quality_gate.py` 英文支持**：`lint` 识别英文 `Figure/Table X` 题注与引用（新增 `undefined_en_fig_tabs` / `unused_en_fig_tabs`），专业提示的关键词增加英文同义词并按草稿语言输出中文或英文提示，英文否定语境不误报因果；`audit` 跳过 `Figure/Table/Section/Eq./Theorem` 等结构词后的编号。
 - **测试**：87 → 92 条；评估用例 37 → 41 条（E38–E41：英文写作、中文证明、反例生成、统计方向英文推广）。
-- **README**：主 README 改为英文，中文版移至 `README.zh-CN.md`。
+- **README**：README 改为纯英文版本；简介改为覆盖数学各方向。
 
 ## v2.6.1
 - **测试可移植性**：模板测试改用 `python -E` 调用脚本（原 `-I` 会屏蔽用户级 site-packages，`pip install --user` 安装的 NumPy 不可见，导致 6 条用例报错）；未安装 NumPy 时模板相关用例自动跳过。
