@@ -1,0 +1,55 @@
+{
+  "name": "dsh-undergrad-math-thesis",
+  "version": "2.6.1",
+  "description": "Registers the undergrad-math-thesis-guide skill (v2.6.1) in DeepSeek Harness: an undergraduate mathematics thesis supervisor from topic selection through defense.",
+  "license": "MIT",
+  "author": "Ziyan Song",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs && cd skills/undergrad-math-thesis-guide && python3 -m unittest discover -s tests",
+    "sync-skill": "sh scripts/sync-skill.sh v2.6.1"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "skill",
+    "mathematics",
+    "thesis",
+    "education",
+    "statistics"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ziyans2022/undergrad-math-thesis-guide.git",
+    "directory": "dsh-plugin"
+  },
+  "homepage": "https://github.com/ziyans2022/undergrad-math-thesis-guide/tree/main/dsh-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/ziyans2022/undergrad-math-thesis-guide/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Undergraduate math thesis guide",
+    "description": "Adds the undergrad-math-thesis-guide skill (v2.6.1) to every session: an undergraduate mathematics thesis supervisor for math education, information and computing science, statistics and pure/applied mathematics, covering topic selection, proposal, literature review, outline, chapter writing, proof checking, experiments and code, review, revision and defense. It reads its bundled reference files on demand."
+  }
+}
