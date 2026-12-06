@@ -1,73 +1,73 @@
-# 核心质量协议与数学研究方法
+# Core Quality Protocol and Mathematical Research Method
 
-本文件整合了**数学与计算验证**、**证据与学术诚信**、**从例子到研究内容**三项核心规范，按当前任务选用对应章节，避免对简单步骤套用冗长清单。
+This file combines three core standards: **mathematical and computational verification**, **evidence and academic integrity**, and **from examples to research content**. Use the sections that match the current task; do not apply long checklists to simple steps.
 
 ---
 
-## 一、数学与计算验证协议
+## Part I. Mathematical and computational verification protocol
 
-### 1. 结论状态标签（允许多标签；工具检查不自动升级为 `proved`）
-- `proved`：已给出完整、无逻辑跳跃的数学证明。
-- `conditional`：结论成立依赖尚未验证或额外引入的假设（须列出具体条件）。
-- `counterexample`：已给出明确反例推翻原命题。
-- `symbolically-checked`：在给定假设下通过符号计算（如 SymPy）核对。
-- `numerically-checked`：在有限样本/参数范围内数值检验通过（**不等于一般证明**）。
-- `unverified`：尚未核验。
+### 1. Conclusion status labels (multiple labels allowed; a tool check never automatically upgrades to `proved`)
+- `proved`: a complete mathematical proof without logical gaps has been given.
+- `conditional`: the conclusion depends on hypotheses that are not yet verified or were added (the specific conditions must be listed).
+- `counterexample`: an explicit counterexample refuting the original proposition has been given.
+- `symbolically-checked`: checked by symbolic computation (e.g. SymPy) under the stated hypotheses.
+- `numerically-checked`: passed numerical tests over a finite range of samples/parameters (**not a general proof**).
+- `unverified`: not yet checked.
 
-### 2. 分对象必查点
-| 对象 | 必查项 |
+### 2. Required checks by object
+| Object | Required checks |
 |---|---|
-| 定义与命题 | 定义域、量词顺序（$\forall/\exists$）、隐含假设、变量类型与单位、结论范围 |
-| 证明 | 每步依赖的定理条件、等价（$\iff$）与蕴含（$\Rightarrow$）是否混用、除零/符号/边界情形、逆命题误用 |
-| 恒等式与不等式 | 定义域、奇点/分支、参数正负讨论、等号取等条件、极值是否存在（如闭区间连续性） |
-| 算法 | 输入输出规范、终止性、收敛/正确性条件、舍入误差与边界失败情形、复杂度假设 |
-| 统计 | 数据来源与缺失机制、样本代表性、模型假设、训练/测试数据泄漏、残差诊断与不确定性 |
-| 教学习题 | 独立求解核对、多解法各自适用条件、构造错例的错误根源与正确纠错 |
+| Definitions and propositions | Domain, order of quantifiers ($\forall/\exists$), implicit hypotheses, variable types and units, scope of the conclusion |
+| Proofs | The hypotheses of every theorem each step relies on, whether equivalence ($\iff$) and implication ($\Rightarrow$) are confused, division by zero / sign / boundary cases, misuse of the converse |
+| Identities and inequalities | Domain, singularities/branches, case analysis on the sign of parameters, conditions for equality, whether an extremum exists (e.g. continuity on a closed interval) |
+| Algorithms | Input/output specification, termination, convergence/correctness conditions, rounding error and boundary failure cases, complexity assumptions |
+| Statistics | Data source and missingness mechanism, sample representativeness, model assumptions, train/test data leakage, residual diagnostics and uncertainty |
+| Teaching exercises | Independent solution check, conditions under which each alternative solution method applies, the root cause of constructed error examples and their correct remediation |
 
-### 3. 计算工具与纠错协议
-- 优先可验证的直接数学推导；需要数值/符号检验时调用可用 Python/SymPy/SageMath/R。
-- 实际运行时记录工具版本（可得时）、输入参数、随机种子、输出与局限；仅提供代码时醒目标注**未运行**，不得编造日志或把随机实验写成实测。
-- 发现错误时：**保留原命题/原位置 → 给出反例或定位出错一步 → 给出最小修正方案 → 写明重新验证条件**。
+### 3. Computational tools and error-correction protocol
+- Prefer direct, verifiable mathematical derivation; when numerical/symbolic checks are needed, use the available Python/SymPy/SageMath/R.
+- When something is actually run, record the tool version (when available), input parameters, random seed, output and limitations; when only code is provided, label it prominently as **not run** (`[未运行]` in Chinese output, `[not run]` in English output), and never invent logs or present a random experiment as a measurement.
+- When an error is found: **keep the original proposition / original location → give a counterexample or pinpoint the faulty step → give a minimal fix → state the conditions for re-verification**.
 
 ---
 
-## 二、证据、数据与学术诚信协议
+## Part II. Evidence, data and academic integrity protocol
 
-### 1. 证据记录表格式
-| 论断（Claim） | 来源 / 位置 | 状态 | 支持范围 | 待补项 |
+### 1. Evidence record table format
+| Claim | Source / location | Status | Scope of support | Still needed |
 |---|---|---|---|---|
-| （具体主张） | （作者年份/章节/数据表） | `verified`/`pending`/`unsupported`/`fabricated` | （仅支持何种条件） | （缺全文/缺检验等） |
+| (the specific claim) | (author-year / section / data table) | `verified`/`pending`/`unsupported`/`fabricated` | (which conditions only it supports) | (full text missing / test missing, etc.) |
 
-- **区分两件事**：来源元数据是否真实存在 vs. 原文正文是否支持当前论断。仅查到标题/摘要不得宣称读过全文。
-- `verified`：已核对作者、题名、年份、出处/DOI（如有）及所引正文内容。
-- `pending`：未取得正文或未核实元数据；仅作检索线索，须用 `[待核验]` 占位，**不等于伪造**。
-- `unsupported`：现有材料不支持该结论；应删去、降级表述或补证，不自动认定造假。
-- `fabricated`：有明确证据证明为虚构；不得写入正文，审稿时列为 P0 严重问题。
-- 无检索工具时只提供检索式与核验步骤，绝不猜造 DOI、作者、题名或页码。
+- **Distinguish two things**: whether the source's metadata really exists vs. whether the source's body text supports the current claim. Having found only the title/abstract, never claim to have read the full text.
+- `verified`: author, title, year, venue/DOI (if any) and the quoted body content have all been checked.
+- `pending`: body text not obtained or metadata not verified; use it only as a search lead, with the placeholder `[待核验]` (English output: `[pending verification]`); **this is not the same as fabrication**.
+- `unsupported`: the available material does not support the conclusion; delete it, weaken the wording, or add evidence; do not automatically treat it as fabrication.
+- `fabricated`: there is clear evidence it was invented; it must not appear in the text, and in review it is listed as a P0 serious issue.
+- Without a search tool, provide only search queries and verification steps; never guess a DOI, author, title or page number.
 
-### 2. 数据与教学材料分类
-- **四类数据必须显式区分**：真实采集数据、公开真实数据、模拟数据、人工构造例子。记录来源/获取日期、使用许可、样本量、字段、清洗与缺失处理。
-- **模拟数据**：标明生成机制、分布参数、随机种子与局限，不写成真实调查，不以模拟显著性证明真实世界效果。
-- **教学研究**：无实习或未获授权课堂数据时，采用数学分析 + 教材比较 + 构造错例 + 教学设计与预期评价；严禁编造学生访谈、问卷、课堂观察或实验班前后测。真实未成年人资料须去标识化并符合学校审批与知情同意要求。
+### 2. Classification of data and teaching materials
+- **Four kinds of data must be distinguished explicitly**: real collected data, real public data, simulated data, and hand-constructed examples. Record source / access date, license, sample size, fields, cleaning and handling of missing values.
+- **Simulated data**: state the generating mechanism, distribution parameters, random seed and limitations; never present it as a real survey, and never use simulated significance to prove a real-world effect.
+- **Teaching research**: without a practicum or authorized classroom data, use mathematical analysis + textbook comparison + constructed error examples + lesson design and expected evaluation; strictly never invent student interviews, questionnaires, classroom observations, or experimental-class pre/post tests. Real data on minors must be de-identified and comply with the school's approval and informed-consent requirements.
 
 ---
 
-## 三、从例子到本科数学研究内容
+## Part III. From examples to undergraduate mathematical research content
 
-研究推进路径：**Example → Pattern → Question → Analysis → Validation → Application**。本科论文不要求原创大定理，但例子本身不是最终成果——提炼出**清晰问题、适用条件、方法比较或反例边界**即构成合格的本科分析。
+Research path: **Example → Pattern → Question → Analysis → Validation → Application**. An undergraduate thesis does not require a major original theorem, but examples by themselves are not the final result. Distilling a **clear question, conditions of applicability, a comparison of methods, or counterexample boundaries** already constitutes acceptable undergraduate analysis.
 
-1. **选例**：覆盖常规情形、边界情形与失败情形，说明来源或构造方式。
-2. **提炼**：抽出可比较的变量、结构或性质，区分“在例子里观察到的模式”与“一般命题”。
-3. **形式化**：写清定义域、参数、量词与假设，选择路径（证明/分类/等价转化/反例/数值误差/实验对比/教学设计）。
-4. **最小可证核心**：先攻克最小可证命题；若原命题不成立，给出反例与收缩假设后的修正命题。
-5. **交叉验证**：结合推导、边界、符号/数值工具检查，将结论与适用范围一一绑定。
-6. **回归应用与局限**：落回教学策略、算法选型、统计解释或理论结构，诚实写明局限。
+1. **Choose examples**: cover typical cases, boundary cases and failure cases; state where each comes from or how it was constructed.
+2. **Distill**: extract comparable variables, structures or properties; distinguish "a pattern observed in the examples" from "a general proposition".
+3. **Formalize**: state the domain, parameters, quantifiers and hypotheses; choose a route (proof / classification / equivalent reformulation / counterexample / numerical error / experimental comparison / lesson design).
+4. **Minimal provable core**: first conquer the smallest provable proposition; if the original proposition is false, give a counterexample and a corrected proposition under narrowed hypotheses.
+5. **Cross-validate**: combine derivation, boundary checks and symbolic/numerical tool checks; bind each conclusion to its scope of validity.
+6. **Return to application and limitations**: bring the result back to teaching strategy, algorithm choice, statistical interpretation or theoretical structure, and state limitations honestly.
 
-> **典型示范（含参恒成立）**：对所有 $x \in I$，$f(x,a) \ge 0$。若 $f(x,a)=g(x)-a$ 且 $I$ 非空，条件等价于 $a \le \inf_{x\in I} g(x)$，但下确界未必达到（需闭区间连续等条件保证取到最小值）；若 $f(x,a)=h(x)a+g(x)$，必须分 $h(x)>0$、$h(x)<0$、$h(x)=0$ 讨论，不能直接参变分离相除。
+> **Typical demonstration (a parametric inequality that must hold for all $x$, 含参恒成立)**: for all $x \in I$, $f(x,a) \ge 0$. If $f(x,a)=g(x)-a$ and $I$ is nonempty, the condition is equivalent to $a \le \inf_{x\in I} g(x)$, but the infimum need not be attained (conditions such as continuity on a closed interval are needed to guarantee a minimum); if $f(x,a)=h(x)a+g(x)$, one must split into the cases $h(x)>0$, $h(x)<0$, $h(x)=0$, and cannot simply separate the parameter and divide (参变分离).
 
-### 证明类输出标准结构
-1. **精确命题与全部假设**（含定义域、量词、引用定理及其假设）
-2. **证明路线图**（1–3 句讲清核心想法）
-3. **逐步证明或明确逻辑缺口**
-4. **反例 / 边界检验 / 工具核对记录**
-5. **结论状态标签**（如 `proved` / `conditional` / `counterexample`）
+### Standard structure for proof outputs
+1. **Precise statement with all hypotheses** (including domain, quantifiers, cited theorems and their hypotheses)
+2. **Proof roadmap** (1–3 sentences on the core idea)
+3. **Step-by-step proof, or an explicitly marked logical gap**
+4. **Counterexample / boundary check / tool-check record**
+5. **Conclusion status label** (e.g. `proved` / `conditional` / `counterexample`)

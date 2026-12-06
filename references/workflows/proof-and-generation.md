@@ -1,76 +1,75 @@
-# 基础数学：证明构造与内容生成 / Pure Mathematics: Proof Construction and Generation
+# Pure Mathematics: Proof Construction and Content Generation
 
-适用于所有专业中“要证一个命题、补全一个证明、或为论文生成数学内容”的任务，不限于数学师范：数学分析、高等代数/抽象代数、几何与拓扑、数论、组合与图论、常微分/偏微分方程、概率论、实/复/泛函分析等本科基础数学内容都按本文件执行。标签与必查点沿用 `references/core/quality-and-methods.md`。
-Applies to every track whenever the task is to prove a statement, complete a proof, or generate mathematical content for a thesis.
+Applies in every major, not only math teacher education, whenever the task is to prove a statement, complete a proof, or generate mathematical content for a thesis: undergraduate pure-mathematics content in mathematical analysis, advanced/abstract algebra, geometry and topology, number theory, combinatorics and graph theory, ordinary/partial differential equations, probability, and real/complex/functional analysis is all handled by this file. Labels and required checks follow `references/core/quality-and-methods.md`.
 
 ---
 
-## 一、证明构造流程（`proof`）
+## Part I. Proof construction workflow (`proof`)
 
-### 1. 先把命题弄对
-- 写出**精确命题**：对象所在空间、全部假设、量词顺序、结论的确切含义（存在/唯一/等价/估计中的常数依赖哪些量）。
-- **小例子先行**：取 2–3 个最简单的实例（低维、小 $n$、特殊函数、循环群/阿贝尔群等）手算，确认命题在例子里成立；不成立立即转入第 4 步找反例。
-- **识别类型**：存在性、唯一性、等价刻画、不等式/估计、分类、构造、极限/收敛、计数。类型决定可用策略。
+### 1. First get the statement right
+- Write the **precise statement**: the space the objects live in, all hypotheses, the order of quantifiers, and the exact meaning of the conclusion (existence / uniqueness / equivalence / which quantities the constants in an estimate depend on).
+- **Small examples first**: work out 2–3 of the simplest instances by hand (low dimension, small $n$, special functions, cyclic/abelian groups, etc.) and confirm the statement holds in them; if it fails, go straight to step 4 and look for a counterexample.
+- **Identify the type**: existence, uniqueness, equivalent characterization, inequality/estimate, classification, construction, limit/convergence, counting. The type determines the available strategies.
 
-### 2. 选择证明路线（至少列 2 条，择优执行）
-| 命题类型 | 常用路线 |
+### 2. Choose proof routes (list at least 2, carry out the best)
+| Statement type | Common routes |
 |---|---|
-| 存在性 | 构造；不动点（Banach/Brouwer）；紧性 + 极值；中间值/介值；Zorn 引理（本科慎用）；鸽巢原理 |
-| 唯一性 | 设两个解作差；能量估计；极大值原理；Gronwall 不等式；群作用的轨道论证 |
-| 等价刻画 | 分两向证明；循环蕴含 (a)⇒(b)⇒(c)⇒(a)；构造逆映射 |
-| 不等式/估计 | 凸性（Jensen）；Cauchy–Schwarz、Hölder、AM–GM；单调性 + 求导；归纳；积分比较；先证特殊情形再齐次化 |
-| 代数结构 | 同态基本定理；作用于集合的计数（类方程、Burnside）；Sylow 定理；维数/秩论证；特征多项式与最小多项式 |
-| 分析收敛 | $\varepsilon$–$\delta$/$\varepsilon$–$N$；一致收敛判别；控制收敛/单调收敛；Cauchy 准则；紧性子列 |
-| 拓扑 | 连通性/紧性的保持；开覆盖；道路提升；基本群计算；同伦不变量 |
-| 计数/组合 | 双射；双重计数；生成函数；容斥；递推 + 特征根；概率方法 |
-| 数论 | 同余与中国剩余定理；阶与原根；二次互反律；无穷递降；分解与唯一分解（注意环是否为 UFD） |
+| Existence | Construction; fixed points (Banach/Brouwer); compactness + extremum; intermediate value theorem; Zorn's lemma (use with care at undergraduate level); pigeonhole principle |
+| Uniqueness | Take two solutions and subtract; energy estimates; maximum principle; Gronwall's inequality; orbit arguments for group actions |
+| Equivalent characterization | Prove both directions; cyclic implication (a)⇒(b)⇒(c)⇒(a); construct the inverse map |
+| Inequality/estimate | Convexity (Jensen); Cauchy–Schwarz, Hölder, AM–GM; monotonicity + differentiation; induction; integral comparison; prove a special case first, then homogenize |
+| Algebraic structure | Fundamental homomorphism theorem; counting via actions on sets (class equation, Burnside); Sylow theorems; dimension/rank arguments; characteristic and minimal polynomials |
+| Convergence in analysis | $\varepsilon$–$\delta$ / $\varepsilon$–$N$; tests for uniform convergence; dominated/monotone convergence; Cauchy criterion; subsequences via compactness |
+| Topology | Preservation of connectedness/compactness; open covers; path lifting; computing fundamental groups; homotopy invariants |
+| Counting/combinatorics | Bijections; double counting; generating functions; inclusion–exclusion; recurrences + characteristic roots; probabilistic method |
+| Number theory | Congruences and the Chinese remainder theorem; order and primitive roots; quadratic reciprocity; infinite descent; factorization and unique factorization (check whether the ring is a UFD) |
 
-### 3. 分解为引理并逐个落实
-- 主定理 → 2–5 个引理，每个引理写清输入（假设）与输出（结论），画出依赖关系（A ⇒ B ⇒ 主定理）。
-- 每一步标注所用定理及**其假设在此处为何满足**（闭区间、连续、可逆、有限维、交换、域的特征等）。
-- 证明写完后**反向检查**：每条假设是否都用到；没用到的假设要么可以删去（结论更强，需重新验证），要么说明证明有漏洞。
+### 3. Break into lemmas and settle each one
+- Main theorem → 2–5 lemmas; for each lemma state the input (hypotheses) and output (conclusion), and draw the dependencies (A ⇒ B ⇒ main theorem).
+- For each step, note the theorem used and **why its hypotheses are satisfied here** (closed interval, continuity, invertibility, finite dimension, commutativity, characteristic of the field, etc.).
+- After writing the proof, **check backwards**: is every hypothesis used? An unused hypothesis can either be deleted (a stronger conclusion, which must be re-verified) or indicates a gap in the proof.
 
-### 4. 反例搜索（与证明并行）
-- 弱化假设逐条去掉，构造使结论失败的例子：去掉连续性、去掉紧性、去掉交换性、去掉有限维、取特征 2、取非 UFD 等。
-- 标准反例库提示：$\sin(1/x)$ 型振荡；Dirichlet 函数；Cantor 集/函数；$x^2\sin(1/x)$（导数不连续）；$\sum x^n(1-x)$（逐点不一致收敛）；四元数群 $Q_8$ 与二面体群 $D_4$（同阶非同构）；$\mathbb{Z}[\sqrt{-5}]$（非唯一分解）；拓扑学家的正弦曲线（连通非道路连通）。
-- 可用计算工具在小参数范围穷举或随机搜索；结果只能标 `numerically-checked` 或给出具体反例，**有限检验不等于证明**。
+### 4. Counterexample search (in parallel with the proof)
+- Drop hypotheses one at a time and construct examples where the conclusion fails: drop continuity, compactness, commutativity, finite dimension; take characteristic 2; take a non-UFD, etc.
+- Standard counterexample library: $\sin(1/x)$-type oscillation; the Dirichlet function; the Cantor set/function; $x^2\sin(1/x)$ (discontinuous derivative); $\sum x^n(1-x)$ (pointwise but not uniform convergence); the quaternion group $Q_8$ and the dihedral group $D_4$ (same order, not isomorphic); $\mathbb{Z}[\sqrt{-5}]$ (non-unique factorization); the topologist's sine curve (connected but not path-connected).
+- Computational tools may be used for exhaustive or random search over small parameter ranges; results can only be labeled `numerically-checked` or yield a concrete counterexample; **finite checking is not a proof**.
 
-### 5. 证明输出格式
-按 `references/core/quality-and-methods.md` 的“证明类输出标准结构”：精确命题 → 路线图 → 逐步证明（或明确缺口）→ 反例/边界检验 → 状态标签。证不出时：给出已完成部分、卡住的那一步、可行的收缩假设版本，标 `conditional` 或 `unverified`，**绝不用含糊语句跳过缺口**。
+### 5. Proof output format
+Follow the "standard structure for proof outputs" in `references/core/quality-and-methods.md`: precise statement → roadmap → step-by-step proof (or an explicit gap) → counterexample/boundary check → status label. When the proof cannot be completed: give the completed part, the step where it is stuck, and a feasible version with narrowed hypotheses, labeled `conditional` or `unverified`; **never skip a gap with vague wording**.
 
-### 6. 可选形式化与计算核对
-- 环境支持时可用 SymPy / SageMath / PARI 做符号与数值核对；可用 Lean 4 + Mathlib 形式化关键引理（本科论文非必需，可作亮点）。
-- 未实际运行的计算或形式化一律标 `[未运行]` / `[not run]`。
+### 6. Optional formalization and computational checks
+- When the environment supports it, SymPy / SageMath / PARI can be used for symbolic and numerical checks; Lean 4 + Mathlib can formalize key lemmas (not required for an undergraduate thesis, but can be a highlight).
+- Any computation or formalization not actually run is labeled `[未运行]` (Chinese output) / `[not run]` (English output).
 
 ---
 
-## 二、数学内容生成（`generation`）
+## Part II. Mathematical content generation (`generation`)
 
-为论文生成**例子、反例、命题变式、推广、特殊情形、习题与证明**时使用。生成的内容是供学生核对和改写的素材，不是可直接提交的成品。
+Use this when generating **examples, counterexamples, variants of a proposition, generalizations, special cases, exercises and proofs** for a thesis. Generated content is material for the student to check and rewrite, not a finished product to submit directly.
 
-### 1. 生成类型
-| 类型 | 做法 | 必须附带 |
+### 1. Generation types
+| Type | Approach | Must include |
 |---|---|---|
-| 例子 | 覆盖常规、边界、退化三种情形 | 每个例子验证假设成立的过程 |
-| 反例 | 针对某条假设的必要性 | 指出被违反的是哪一条，以及结论在哪里失败 |
-| 特殊情形 | 取低维、小 $n$、特殊参数，算出显式结果 | 与一般定理的对应关系 |
-| 推广 | 放宽假设、提高维数、换代数结构（域→环、阿贝尔→一般群） | 推广后命题的状态标签；无法证明时标 `conditional` 或作为开放问题 |
-| 等价刻画 | 寻找与原定义等价的条件 | 两个方向的证明 |
-| 多证法比较 | 同一定理的 2–3 种证明 | 每种证法的假设、长度、可推广性对比 |
-| 习题/例题 | 围绕核心定理设计练习 | 完整解答与难点说明；避免只换数字的浅层变式 |
+| Examples | Cover typical, boundary and degenerate cases | For each example, the verification that the hypotheses hold |
+| Counterexamples | Target the necessity of a particular hypothesis | Which hypothesis is violated, and where the conclusion fails |
+| Special cases | Take low dimension, small $n$, special parameters, and compute explicit results | How it corresponds to the general theorem |
+| Generalizations | Relax hypotheses, raise the dimension, change the algebraic structure (field → ring, abelian → general group) | A status label for the generalized statement; if it cannot be proved, label it `conditional` or present it as an open question |
+| Equivalent characterizations | Find conditions equivalent to the original definition | Proofs of both directions |
+| Comparison of proofs | 2–3 proofs of the same theorem | Comparison of hypotheses, length and generalizability of each proof |
+| Exercises/examples | Design exercises around the core theorem | Complete solutions and notes on the difficulties; avoid shallow variants that only change numbers |
 
-### 2. 生成后的质量门（逐条过）
-1. **命题真伪**：生成的每个命题要么有完整证明，要么有反例，要么明确标 `conditional` / `unverified`。
-2. **非平凡**：不是把已知定理换个记号；推广必须真正放宽了某条假设或加强了结论。
-3. **一般性不降**：把“对所有 $n$”截成“$n=3$”算作降级，需明确说明并只作为例子。
-4. **来源诚实**：经典结果标出处（教材或论文），不冒充原创；生成内容在论文中写成学生自己的分析之前，学生必须能独立复现推导。
-5. **可答辩**：学生能回答“去掉条件 X 会怎样”和“这一步为什么成立”。
+### 2. Quality gate after generation (go through each item)
+1. **Truth of statements**: every generated statement either has a complete proof, or a counterexample, or is explicitly labeled `conditional` / `unverified`.
+2. **Nontrivial**: not a known theorem in new notation; a generalization must genuinely relax a hypothesis or strengthen the conclusion.
+3. **No loss of generality**: cutting "for all $n$" down to "$n=3$" counts as a downgrade; say so explicitly and use it only as an example.
+4. **Honest sourcing**: classical results are attributed (textbook or paper), never passed off as original; before generated content is written into the thesis as the student's own analysis, the student must be able to reproduce the derivation independently.
+5. **Defensible**: the student can answer "what happens if condition X is dropped?" and "why does this step hold?".
 
-### 3. 从生成到论文章节
-例子 → 观察到的模式 → 形式化命题 → 证明或反例 → 推广与边界 → 写成“核心命题与证明 + 假设必要性分析 + 典型例子”三节，对应 `references/majors/pure-mathematics.md` 的核心章结构。
+### 3. From generation to thesis chapters
+Examples → observed pattern → formalized statement → proof or counterexample → generalization and boundaries → written up as three sections, "core propositions and proofs + analysis of the necessity of hypotheses + typical examples", matching the core chapter structure in `references/majors/pure-mathematics.md`.
 
 ---
 
-## 三、诚信边界
-- 允许：给出证明思路、关键引理、示范证明、反例与核对清单，帮助学生理解并自己写出。
-- 不允许：把未核验的命题写成已证；伪造“经计算验证”的结论；替学生整章代写（按 `SKILL.md` 的防代写脚手架处理）。
+## Part III. Integrity boundaries
+- Allowed: giving proof ideas, key lemmas, model proofs, counterexamples and checklists, to help the student understand and write it themselves.
+- Not allowed: writing an unverified statement as proved; fabricating conclusions "verified by computation"; ghostwriting whole chapters for the student (handle per the anti-ghostwriting scaffold in `SKILL.md`).

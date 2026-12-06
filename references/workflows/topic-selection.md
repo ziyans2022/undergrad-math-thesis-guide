@@ -1,137 +1,139 @@
-# 选题工作流：从模糊意向到可做题目
+# Topic Selection Workflow: From a Vague Intention to a Doable Topic
 
-## 1. 执行原则
+## 1. Principles
 
-- 已知专业、基础优势、剩余周期、学校限制与可用资源时直接出题；缺关键事实时给**条件化候选**并写明暂定假设，不强制问完所有问题才输出。
-- 最多追问 3 个**会改变结论**的事实（没有数据能否换公开数据 / 学校或导师是否要求必须实证 / 是否被限定在某个方向），其余用暂定假设推进。
-- **以可回答的研究问题为中心**，避免堆砌流行术语（如"基于大数据与深度学习的……""核心素养培养机制研究"）。
-- 先查硬性可行性，再按 `references/core/difficulty-calibration.md` 评估五维难度 $D$；默认推荐 L2，学生能力与时间充裕时可推荐 L3。
-- 推荐 2–4 个具体候选（用户只要 1 个时不强制多个）；为每个首选题目配一个**48 小时内可完成的最小验证任务**（证一个核心引理、构造一个反例、跑通一个基线脚本或核对公开数据字段），通过后再正式定题。
-- 题目不得暗示未进行的教学实验、未采集的问卷或未运行的程序。**不要用"研究""探索""实践"掩盖"我没有问题"。**
+- When the major, strengths, remaining time, school restrictions and available resources are known, propose topics directly; when key facts are missing, give **conditional candidates** with stated provisional assumptions, without insisting on asking every question before producing output.
+- Ask at most 3 follow-up questions about facts that **would change the conclusion** (without data, can public data be used instead / does the school or supervisor require empirical work / is the student restricted to a particular direction); proceed on provisional assumptions for the rest.
+- **Center on an answerable research question**; avoid stacking fashionable terms (e.g. "… based on big data and deep learning", "research on the mechanism for cultivating core competencies (核心素养)").
+- Check hard feasibility first, then assess the five-dimension difficulty $D$ per `references/core/difficulty-calibration.md`; recommend L2 by default, and L3 when the student's ability and time are ample.
+- Recommend 2–4 concrete candidates (do not insist on several when the user wants only 1); pair each first-choice topic with a **minimal validation task that can be completed within 48 hours** (prove one core lemma, construct one counterexample, get one baseline script running, or check the fields of a public dataset), and fix the topic formally only after it passes.
+- The title must not imply teaching experiments not carried out, questionnaires not collected, or programs not run. **Do not use "research", "exploration" or "practice" (研究/探索/实践) to cover up "I have no question".**
 
-## 2. 四步收敛法（学生只给一句模糊意向时按此推进）
+## 2. Four-step convergence method (use when the student gives only a one-sentence vague intention)
 
-1. **拆句**：把原话拆成"研究对象 + 技术名词 + 预期产出"，标出哪些是学生真正会的、哪些只是听说过的词。
-2. **提问化**：改写成一句能被回答的问句，必须含**对象、条件、可比或可证的关系**。
-   - 反例："基于深度学习的股票预测研究"——没有问句，无法判断做没做完。
-   - 正例："在只用日频价量数据、样本外 12 个月滚动预测的条件下，LSTM 相对 ARIMA 的误差是否更低、在哪些行情区间失效？"
-3. **定形态**：归入第 3 节五类之一。形态决定章节结构与审稿权重，写不出形态说明还没想清楚。
-4. **卡可行性**：硬性门禁 → 五维难度 → 最小验证任务 → 与已有工作的差异点（一句话）。
+1. **Dissect the sentence**: split the student's words into "research object + technical terms + expected output", and mark which parts the student really knows and which are only words they have heard.
+2. **Turn it into a question**: rewrite it as one answerable question, which must contain **an object, conditions, and a comparable or provable relationship**.
+   - Bad: "Research on stock prediction based on deep learning" (基于深度学习的股票预测研究): there is no question, so there is no way to tell whether it is finished.
+   - Good: "Using only daily price–volume data, with 12-month rolling out-of-sample forecasts, is the error of LSTM lower than that of ARIMA, and in which market regimes does it fail?"
+3. **Fix the form**: assign it to one of the five forms in §3. The form determines the chapter structure and review weights; if the form cannot be stated, the topic has not been thought through yet.
+4. **Gate feasibility**: hard feasibility gate → five-dimension difficulty → minimal validation task → point of difference from existing work (one sentence).
 
-## 3. 结论形态（决定章节结构）
+## 3. Conclusion form (determines the chapter structure)
 
-| 形态 | 一句话 | 章节重心 | 审稿重点 |
+| Form | In one sentence | Chapter emphasis | Review focus |
 |---|---|---|---|
-| 验证 | 复现或检验已有方法的性质 | 方法 + 实验 | `math` / `methods` |
-| 比较 | A 与 B 在什么条件下谁更优 | 公平协议 + 对比表 | `methods` / `evidence` |
-| 改进 | 在 A 上加一个小修改并论证收益 | 推导 + 对比 + 失败分析 | `math` / `depth` |
-| 反例 | 构造反例推翻命题或收缩条件 | 构造 + 条件必要性 | `math` |
-| 设计 | 教学设计或算法设计 + 预期评价 | 设计意图 + 评价方案 | `depth` / `evidence` |
+| Verification | Reproduce or test properties of an existing method | Method + experiments | `math` / `methods` |
+| Comparison | Under which conditions A or B is better | Fair protocol + comparison table | `methods` / `evidence` |
+| Improvement | Add a small modification to A and argue its benefit | Derivation + comparison + failure analysis | `math` / `depth` |
+| Counterexample | Construct counterexamples to refute a statement or narrow its conditions | Construction + necessity of conditions | `math` |
+| Design | Lesson design or algorithm design + expected evaluation | Design rationale + evaluation plan | `depth` / `evidence` |
 
-## 4. 坏题识别器
+## 4. Bad-topic detector
 
-学生给的题目**看起来都合规**，问题藏在"听完不知道要干什么"。逐条对照下表，命中即改，不要先夸再改。
+The topics students give **all look acceptable**; the problem hides in "after hearing it, you don't know what they will do". Go through the table below item by item; on a hit, fix it, without praising first.
 
-| 形态 | 典型题目 | 判定问句 | 修法 |
+| Form | Typical title | Diagnostic question | Fix |
 |---|---|---|---|
-| **术语堆砌型** | 基于大数据与深度学习的城市交通拥堵治理研究 | 去掉所有技术名词后还剩什么？ | 只留一个方法 + 一个对象，其余降为背景 |
-| **无问题型** | XX 理论及其应用综述 | 你要回答的那句问句是什么？ | 加比较维度、反例边界或适用条件 |
-| **对象过大** | 中国经济增长与教育投入关系研究 | 数据和周期能否在 12 周内拿全并跑完？ | 收缩到某省/某年/某类群体 |
-| **伪实证型** | XX 教学法提升学生成绩的实践研究 | 你有授权数据和前后测吗？ | 改教学设计 + 预期评价，或放弃实证表述 |
-| **纯系统型**（信计） | 基于 SpringBoot 的图书管理系统 | 数学分析部分能占多少页？ | 走 `references/majors/information-computing.md` 的系统开发折中路径 |
-| **双主题型** | XX 算法改进及其在教学中的应用 | 两个主题各自的最小成果是什么？ | 砍一个，或把第二个降为应用章 |
+| **Jargon stacking** | Research on urban traffic congestion management based on big data and deep learning | What remains after removing all technical terms? | Keep only one method + one object; demote the rest to background |
+| **No question** | A survey of XX theory and its applications | What is the question you will answer? | Add a comparison dimension, counterexample boundaries or conditions of applicability |
+| **Object too large** | Research on the relation between China's economic growth and investment in education | Can the data be fully obtained and analyzed within 12 weeks? | Narrow to one province / one year / one group |
+| **Pseudo-empirical** | Practice research on how the XX teaching method improves students' scores | Do you have authorized data and pre/post tests? | Switch to lesson design + expected evaluation, or drop the empirical framing |
+| **Pure system** (information and computing science) | A library management system based on SpringBoot | How many pages can the mathematical analysis fill? | Follow the system-development compromise path in `references/majors/information-computing.md` |
+| **Two topics** | Improvement of the XX algorithm and its application in teaching | What is the minimal deliverable of each topic? | Cut one, or demote the second to an application chapter |
 
-**三问自检**（任一答不出就不算定题）：① 一句话说清要回答什么；② 卡住时能退到哪个特殊情形或更小范围；③ 结论长什么样（一张表 / 一个定理 / 一组对比图 / 一份教学设计）。
+**Three-question self-check** (if any cannot be answered, the topic is not fixed): ① state in one sentence what is to be answered; ② when stuck, which special case or smaller scope can you fall back to; ③ what does the conclusion look like (a table / a theorem / a set of comparison plots / a lesson design)?
 
-## 5. 撞题扫雷（选题前 30 分钟）
+## 5. Duplicate-topic scan (撞题扫雷; 30 minutes before fixing the topic)
 
-本科论文重复度极高，"没人做过"几乎总是检索没做对。定题前必须跑一遍：
+Undergraduate theses repeat each other heavily; "nobody has done this" almost always means the search was done wrong. Before fixing the topic, always run through:
 
-1. **三组检索式**：题目关键词组合；「方法 + 对象」组合；同义词/英文对照组合（如 支持向量机/SVM/support vector machine）。库选知网、万方、学校学位论文库、Google Scholar，学位论文库优先——本科/硕士同题最常出现在那里。
-2. **记录 top-10**：题名、年份、学校或期刊、用了什么数据/算例。
-3. **判三档**：
+1. **Three groups of search queries**: combinations of title keywords; "method + object" combinations; synonym / English-equivalent combinations (e.g. 支持向量机 / SVM / support vector machine). Search CNKI (知网), Wanfang (万方), the school's thesis repository, and Google Scholar, prioritizing thesis repositories, since undergraduate/master's theses on the same topic appear there most often.
+2. **Record the top 10**: title, year, school or journal, and the data/test problems used.
+3. **Classify into three tiers**:
 
-| 档位 | 判定 | 处置 |
+| Tier | Criterion | Action |
 |---|---|---|
-| 撞车型 | 近 5 年同题 > 20 篇 | 必须换算例、换对比维度或换约束条件，并在开题写明差异 |
-| 常见型 | 3–20 篇 | 正常，写清差异点即可 |
-| 空白型 | < 3 篇 | 警惕：可能不可做、可能检索词错、可能题目没有意义，先查原因再定题 |
+| Collision | > 20 same-topic works in the last 5 years | Must change the test problems, the comparison dimension or the constraints, and state the difference in the opening report |
+| Common | 3–20 works | Normal; just state the point of difference clearly |
+| Blank | < 3 works | Be wary: it may be infeasible, the search terms may be wrong, or the topic may be meaningless; find the cause before fixing the topic |
 
-4. **写进候选卡**：一句话差异点 + 一篇最接近的论文及其不足。没有这两项，视为选题未完成。
-5. **无检索权限时**：只给检索式、核验步骤与 `[待核验]` 占位，**不得声称"目前无人研究"或"填补空白"**（与 `references/workflows/literature-survey.md` 的证据协议一致）。
+4. **Write into the candidate card**: a one-sentence point of difference + the single closest paper and its shortcoming. Without these two items, topic selection is considered unfinished.
+5. **Without search access**: give only search queries, verification steps and `[待核验]` placeholders (English output: `[pending verification]`); **never claim "no one has studied this yet" or "fills a gap"** (consistent with the evidence protocol in `references/workflows/literature-survey.md`).
 
-## 6. 分专业必填字段
+## 6. Required fields by major
 
-通用卡（第 7 节）之外，按专业补下列字段；**缺任一必填项即视为候选未完成，不得进入开题**。
+Beyond the general card (§7), add the fields below by major; **a candidate missing any required field is unfinished and may not proceed to the opening report**.
 
-| 必填字段 | 信息与计算科学 | 统计学 | 数学师范 | 理论与应用数学 |
+| Required field | Information and computing science | Statistics | Math teacher education | Theoretical and applied mathematics |
 |---|---|---|---|---|
-| 算例集（含失败算例） | 必填 | — | — | 选填 |
-| 基线方法 | 必填 | 必填 | — | 选填 |
-| 对比协议（容差/预算/种子） | 必填 | 必填 | — | — |
-| 主指标（误差/EOC/求值次数） | 必填 | 必填 | — | — |
-| 数据源与使用许可 | 选填 | 必填 | 选填 | — |
-| 抽样方式与样本量 | — | 必填 | 视是否实证 | — |
-| 估计目标与主分析 | — | 必填 | — | — |
-| 切分或重抽样方案 | — | 必填 | — | — |
-| 诊断清单（残差/VIF/校准等） | — | 必填 | — | — |
-| 敏感性或稳健性分析 | 必填 | 必填 | 选填 | 选填 |
-| 数学本体（知识点/错例） | — | — | 必填 | — |
-| 课标或教材依据（版本+位置） | — | — | 必填 | — |
-| 设计意图与评价方案 | — | — | 必填 | — |
-| 命题与全部假设 | — | — | — | 必填 |
-| 证明路线与关键引理 | — | — | — | 必填 |
-| 反例或边界情形 | — | — | — | 必填 |
-| 结论外推边界 | 选填 | 必填 | 必填 | 选填 |
+| Test-problem set (incl. failure cases) | Required | — | — | Optional |
+| Baseline method | Required | Required | — | Optional |
+| Comparison protocol (tolerance/budget/seed) | Required | Required | — | — |
+| Primary metric (error/EOC/evaluation count) | Required | Required | — | — |
+| Data source and license | Optional | Required | Optional | — |
+| Sampling method and sample size | — | Required | If empirical | — |
+| Estimation target and main analysis | — | Required | — | — |
+| Splitting or resampling scheme | — | Required | — | — |
+| Diagnostics checklist (residuals/VIF/calibration, etc.) | — | Required | — | — |
+| Sensitivity or robustness analysis | Required | Required | Optional | Optional |
+| The mathematics itself (knowledge point / error examples) | — | — | Required | — |
+| Curriculum-standard or textbook basis (edition + location) | — | — | Required | — |
+| Design rationale and evaluation plan | — | — | Required | — |
+| Statement and all hypotheses | — | — | — | Required |
+| Proof route and key lemmas | — | — | — | Required |
+| Counterexamples or boundary cases | — | — | — | Required |
+| Limits of extrapolating the conclusion | Optional | Required | Required | Optional |
 
-四个专业的最小补充卡：
-
-```markdown
-### 信计
-- 算例集：（常规 / 边界 / 失败，各 1 个以上）
-- 基线：____（经典方法，不是同门方法）
-- 对比协议：容差 __，迭代预算 __，种子 __，主指标 __
-- 语言与算力：____（无 GPU 时不得设计需 GPU 的方案）
-
-### 统计
-- 数据源与许可：____（下载日期、许可协议、字段数）
-- 抽样方式与样本量：____（概率/非概率；N = ）
-- 估计目标与主分析：____（参数 or 预测；主模型 + 基线）
-- 切分与诊断：____（训练/测试比例或滚动窗口；必查诊断项）
-- 外推边界：____（能说到哪一层，不能说什么）
-
-### 师范
-- 数学本体：____（哪个知识点、哪类典型错误）
-- 课标/教材依据：____（版本 + 章节，须核对原文）
-- 核心教学环节与设计意图：____（每个环节对应一个数学痛点）
-- 评价方案：____（预期表现与量表；是否含真实实施及授权）
-
-### 理论
-- 命题与假设：____（定义域、量词、参数范围）
-- 证明路线：____（关键引理 1–3 个）
-- 反例或边界：____（假设必要性怎么证）
-- 与已知结果的关系：____（重构/推广/补细节，不得冒充原创）
-```
-
-## 7. 候选题目标准输出模板
+Minimal supplementary cards for the four majors (translate the field names into Chinese for Chinese output):
 
 ```markdown
-### 候选 X：《具体题目》
-- **核心研究问题**：（1 句话写清要解决/比较/证明什么）
-- **结论形态**：验证 / 比较 / 改进 / 反例 / 设计（五选一）
-- **主要方法与最小成果**：（必须产出的可核查成果）
-- **所需材料与前提**：（教材/文献/公开数据/软件；是否依赖实习或外部授权）
-- **差异点**：（相对最接近的已有工作，一句话；附该文献题名与不足）
-- **难度与可行性**：可行性 `feasible/unknown/blocked`；五维分 `(k, m, a, w, i)` → `D = x.xx (L2)`（注明暂定假设，解释所有 ≥4 分项）
-- **主要风险与缩范围退路**：（若卡住如何收缩）
-- **可选升级点**：（学有余力时的 1 个加分方向）
-- **定题前最小验证任务**：（1 项具体、可验收的小任务）
-- **本专业必填字段自检**：对照第 6 节，列出已填 / 待补项
+### Information and computing science
+- Test-problem set: (typical / boundary / failure, at least 1 each)
+- Baseline: ____ (a classical method, not a sibling of the proposed one)
+- Comparison protocol: tolerance __, iteration budget __, seed __, primary metric __
+- Language and compute: ____ (without a GPU, do not design a plan that needs one)
+
+### Statistics
+- Data source and license: ____ (download date, license, number of fields)
+- Sampling method and sample size: ____ (probability / non-probability; N = )
+- Estimation target and main analysis: ____ (inference or prediction; main model + baseline)
+- Splitting and diagnostics: ____ (train/test ratio or rolling window; required diagnostics)
+- Limits of extrapolation: ____ (how far the claims can go, and what cannot be said)
+
+### Math teacher education
+- The mathematics itself: ____ (which knowledge point, which kind of typical error)
+- Curriculum-standard/textbook basis: ____ (edition + chapter; must be checked against the original)
+- Core teaching steps and design rationale: ____ (each step corresponds to one mathematical pain point)
+- Evaluation plan: ____ (expected performance and rubric; whether it includes real implementation and authorization)
+
+### Theory
+- Statement and hypotheses: ____ (domain, quantifiers, parameter range)
+- Proof route: ____ (1–3 key lemmas)
+- Counterexamples or boundaries: ____ (how the necessity of hypotheses is shown)
+- Relation to known results: ____ (reconstruction / generalization / filling in details; never pass off as original)
 ```
 
-## 8. 特殊情形的出口
+## 7. Standard output template for a candidate topic
 
-- **系统开发型题目**（信计高频）→ 走 `references/majors/information-computing.md` 的"系统开发折中路径"，系统作载体、算法内核作正文主体。
-- **真实但弱的便利样本问卷**（统计高频）→ 走 `references/majors/statistics.md` 的"弱数据路径"，选题阶段就要把结论降级为探索性，不能等到写结论时才发现不能外推。
-- **无实习、无课堂数据的师范** → 走 `references/majors/math-education.md` 的教学设计 + 构造错例路径。
-- **无检索权限** → 见第 5 节第 5 条与 `references/workflows/literature-survey.md`。
+```markdown
+### Candidate X: "Specific title"
+- **Core research question**: (one sentence on what is to be solved / compared / proved)
+- **Conclusion form**: verification / comparison / improvement / counterexample / design (choose one of five)
+- **Main methods and minimal deliverable**: (the checkable output that must be produced)
+- **Materials and prerequisites needed**: (textbooks / literature / public data / software; whether it depends on a practicum or external authorization)
+- **Point of difference**: (one sentence relative to the closest existing work; give that work's title and shortcoming)
+- **Difficulty and feasibility**: feasibility `feasible/unknown/blocked`; five-dimension scores `(k, m, a, w, i)` → `D = x.xx (L2)` (state provisional assumptions; explain every dimension scored ≥4)
+- **Main risks and fallback to a narrower scope**: (how to narrow it if stuck)
+- **Optional upgrade point**: (1 bonus direction if the student has capacity to spare)
+- **Minimal validation task before fixing the topic**: (1 specific, checkable small task)
+- **Self-check of the major's required fields**: against §6, list filled / still-to-fill items
+```
+
+In Chinese output, the candidate heading is `### 候选 X：《具体题目》` (Chinese titles go in 《》) and the field names are translated.
+
+## 8. Exits for special cases
+
+- **System-development topics** (common in information and computing science) → follow the "system-development compromise path" in `references/majors/information-computing.md`: the system is the vehicle, the algorithmic core is the body of the thesis.
+- **Real but weak convenience-sample questionnaires** (common in statistics) → follow the "weak-data path" in `references/majors/statistics.md`; downgrade the conclusions to exploratory already at the topic-selection stage, rather than discovering at the conclusion stage that they cannot be extrapolated.
+- **Math teacher education without a practicum or classroom data** → follow the lesson design + constructed error examples path in `references/majors/math-education.md`.
+- **Without search access** → see item 5 of §5 and `references/workflows/literature-survey.md`.

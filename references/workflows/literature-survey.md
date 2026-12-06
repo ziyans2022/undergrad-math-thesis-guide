@@ -1,27 +1,27 @@
-# 文献检索、综述与单篇精读复现
+# Literature Search, Review, and Close Reading and Replication of a Single Paper
 
-## 1. 文献检索与主题综述
-1. **提炼检索策略**：拆解研究问题，给出中英文核心词、同义词、布尔检索式及适用数据库（学校图书馆、知网 CNKI、万方、MathSciNet、zbMATH、Google Scholar、arXiv），说明纳入/排除标准与时间窗口（不强行规定文献篇数，以学校要求为准）。
-2. **证据核验**：严格遵循 `references/core/quality-and-methods.md` 证据协议。无检索工具或未见原文时，只提供检索式、表格框架与 `[待核验]` 占位，绝不编造题名、作者或 DOI。
-3. **选题阶段的撞题扫雷**：定题前 30 分钟的检索流程、判档标准与差异点要求见 `references/workflows/topic-selection.md` 第 5 节；扫描结果直接构成开题中"国内外研究现状"的骨架，不必另起一轮检索。
-4. **按主题综合（而非逐篇罗列流水账）**：归纳 2–4 条研究脉络，比较不同方法的前提假设与局限，自然引出本文可完成的具体问题（不因未搜到就断言“国内尚无研究”）。
+## 1. Literature search and thematic review
+1. **Distill a search strategy**: break down the research question and give core terms in Chinese and English, synonyms, Boolean queries and suitable databases (the school library, CNKI (知网), Wanfang (万方), MathSciNet, zbMATH, Google Scholar, arXiv); state inclusion/exclusion criteria and the time window (do not impose a number of references; follow the school's requirements).
+2. **Verify evidence**: follow the evidence protocol in `references/core/quality-and-methods.md` strictly. Without a search tool, or without having seen the original, provide only search queries, a table frame and `[待核验]` placeholders (English output: `[pending verification]`); never invent titles, authors or DOIs.
+3. **Duplicate-topic scan at the topic-selection stage**: the 30-minute search procedure before fixing a topic, the tier criteria and the point-of-difference requirement are in §5 of `references/workflows/topic-selection.md`; the scan results directly form the skeleton of the "state of research in China and abroad" (国内外研究现状) section of the opening report, so no separate round of searching is needed.
+4. **Synthesize by theme (not a chronological paper-by-paper list)**: identify 2–4 research threads, compare the assumptions and limitations of different methods, and lead naturally to the specific question this thesis can complete (never assert "there is no domestic research yet" just because nothing was found).
 
-### 文献证据矩阵模板
-| 编号 | 文献元数据（作者/年份/题名/出处） | 核验状态 | 主题分类 | 核心方法与假设 | 主要结论与局限 | 与本文关系 |
+### Literature evidence matrix template
+| No. | Metadata (author / year / title / venue) | Verification status | Theme | Core method and assumptions | Main conclusions and limitations | Relation to this thesis |
 |---|---|---|---|---|---|---|
-| L1 | `[待核验] 检索式命中条目` | `pending` | 方法比较 | … | … | 提供基线/反例 |
+| L1 | `[待核验] item matched by the search query` | `pending` | Method comparison | … | … | Provides baseline / counterexample |
 
 ---
 
-## 2. 单篇核心数学文献精读与复现（理论 / 信计 / 统计高频）
-本科数学论文常以“精读 1–2 篇核心文献 + 补全证明细节/复现实验 + 小幅对比或边界拓展”为主线。指导学生拆解单篇论文时按以下四步输出：
+## 2. Close reading and replication of one core mathematical paper (common in theory / information and computing science / statistics)
+Undergraduate mathematics theses often follow the line "close reading of 1–2 core papers + filling in proof details / replicating experiments + a small comparison or boundary extension". When guiding a student through a single paper, output these four steps:
 
-1. **核心定理与依赖树拆解**：列出论文主定理（Main Theorem），画出它依赖哪些引理（Lemma），明确标注：
-   - **可黑盒引用的基础定理**（本科教材已知，只需核对假设是否满足）；
-   - **必须自己展开补全的关键步骤**（论文中写“显见 / easily seen / 略去计算”的跳步）；
-   - **关键假设清单**（哪些条件用于防止退化或保证收敛）。
-2. **微型玩具例子（Toy Example）检验**：先在低维/小参数下代入主定理或算法，确认自己没有读错记号。
-3. **复现检查点**：
-   - 理论类：独立重写核心引理证明，尝试去掉 1 个假设看能否构造反例。
-   - 信计/统计类：复现论文中 1 张核心表或图，核对参数、停止准则与随机种子是否缺失。
-4. **本科论文转化点（避免照抄）**：明确本文的独立贡献边界（如补全省略细节、补充反例与适用边界、增加与基础基线的公平对比、在另一公开数据集上检验稳健性）。
+1. **Break down the core theorem and its dependency tree**: list the paper's Main Theorem, draw which Lemmas it depends on, and mark explicitly:
+   - **basic theorems that can be cited as black boxes** (known from undergraduate textbooks; only check that their hypotheses are satisfied);
+   - **key steps that must be expanded and completed by the student** (the jumps where the paper says "obviously / easily seen / computation omitted");
+   - **a checklist of key hypotheses** (which conditions prevent degeneracy or guarantee convergence).
+2. **Test with a toy example**: first plug a low-dimensional / small-parameter case into the main theorem or algorithm, to confirm the notation has been read correctly.
+3. **Replication checkpoints**:
+   - Theory: independently rewrite the proof of the core lemma, and try dropping 1 hypothesis to see whether a counterexample can be constructed.
+   - Information and computing science / statistics: replicate 1 core table or figure from the paper, and check whether parameters, stopping criteria or random seeds are missing.
+4. **Turning it into an undergraduate thesis (avoid copying)**: state the boundary of this thesis's independent contribution explicitly (e.g. completing omitted details, adding counterexamples and boundaries of applicability, adding a fair comparison with a basic baseline, testing robustness on another public dataset).

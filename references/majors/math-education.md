@@ -1,58 +1,60 @@
-# 数学师范 / 教学研究
+# Math Teacher Education (数学师范) / Teaching Research
 
-## 1. 核心定位与章节蓝图
-- **定位**：比“纯教案”有数学分析深度，比“纯理论研究”更落地。核心公式：**具体知识点 + 课标/教材与数学本体分析 + 困难证据/构造错例 + 有设计意图的教学策略 + 对比与反思**。
-- **默认无实习前提**：不强制要求真实课堂实施；有真实授权实施材料时才可讨论实测效果，严禁编造访谈、问卷、成绩单或实验班前后测。
-- **有真实实习/问卷数据时的统计联动**：若学生确实取得学校/导师授权的问卷或前后测数据，须协同加载 `references/majors/statistics.md`，规范报告抽样方式、样本量、问卷信效度（如 Cronbach's $\alpha$）、配对 $t$ 检验或 Wilcoxon 符号秩检验及效应量；**非随机分组的前后测差异不得直接断言“教学法导致成绩提升”的因果关系**。
+## 1. Core positioning and chapter blueprint
+- **Positioning**: more mathematical depth than a "mere lesson plan" (纯教案), more practical than "pure theoretical research". Core formula: **a specific knowledge point + analysis of the curriculum standard (课标) / textbooks and of the mathematics itself + evidence of difficulty / constructed error examples (构造错例) + teaching strategies with a design rationale + comparison and reflection**.
+- **Default assumption: no teaching practicum (教育实习)**: real classroom implementation is not required; measured effects may be discussed only when real, authorized implementation material exists. Never invent interviews, questionnaires, grade sheets, or experimental-class pre/post tests.
+- **Linking to statistics when real practicum/questionnaire data exist**: if the student genuinely has questionnaire or pre/post-test data authorized by the school/supervisor, also load `references/majors/statistics.md` and report properly the sampling method, sample size, questionnaire reliability and validity (e.g. Cronbach's $\alpha$), the paired $t$ test or Wilcoxon signed-rank test, and effect sizes; **a pre/post difference without random assignment must not be asserted as a causal claim that "the teaching method caused the score improvement"**.
 
-## 2. 课标对齐与教材版本比较框架
-国内师范论文高频涉及《普通高中数学课程标准（2017 年版 2020 年修订）》或《义务教育数学课程标准（2022 年版）》及人教 A 版 / 北师大版 / 苏教版教材对比。
-- **红线**：无原文或未核查时，**严禁编造课标原文引号句子、页码或虚构某版本教材的例题编号**，须以 `[待核对课标/教材原文]` 占位并列出待查条目。
-- **教材比较四维度**：① 知识编排顺序与前置衔接；② 概念引入情境（几何直观 / 实际问题 / 形式定义）；③ 例题与习题的难度梯度及变式结构；④ 数学思想方法（如数形结合、分类讨论、函数与方程）的显性化程度。
+## 2. Curriculum-standard alignment and textbook-edition comparison framework
+Chinese teacher-education theses very often involve the *General High School Mathematics Curriculum Standard (2017 edition, revised 2020)* (《普通高中数学课程标准（2017 年版 2020 年修订）》) or the *Compulsory Education Mathematics Curriculum Standard (2022 edition)* (《义务教育数学课程标准（2022 年版）》), and comparisons of the PEP edition A (人教 A 版) / Beijing Normal University edition (北师大版) / Jiangsu Education edition (苏教版) textbooks.
+- **Red line**: without the original text, or without having checked it, **never invent quoted sentences from the curriculum standard, page numbers, or example numbers in some textbook edition**; use the placeholder `[待核对课标/教材原文]` (English output: `[to be checked against the original curriculum standard / textbook]`) and list the items to look up.
+- **Four dimensions for textbook comparison**: ① ordering of content and connection to prerequisites; ② the context in which concepts are introduced (geometric intuition / real-world problem / formal definition); ③ the difficulty gradient and variant structure of examples and exercises; ④ how explicitly mathematical thinking methods are made visible (e.g. combining numbers and shapes (数形结合), case analysis (分类讨论), functions and equations (函数与方程)).
 
-## 3. 标准教学设计表与“设计意图”写法规范
-每个关键教学环节都必须写清可核查的**设计意图**，杜绝“激发学生学习兴趣、培养核心素养”一类万能空话：
-- **反面空话**：“通过例 1 巩固导数求最值，激发学生思考。”
-- **正面写法**：“例 1 特意构造内部极小值小于两段端点值的二次函数，暴露‘仅查端点’的认知盲区，引导学生把‘区间恒成立’转化为‘闭区间最小值非负’。”
+## 3. Standard lesson-design table and how to write the "design rationale" (设计意图)
+Every key teaching step must state a checkable **design rationale**; ban all-purpose empty phrases such as "stimulate students' interest in learning, cultivate core competencies (核心素养)":
+- **Bad (empty)**: "Use Example 1 to consolidate using derivatives to find extrema, and stimulate students' thinking."
+- **Good**: "Example 1 deliberately constructs a quadratic whose interior minimum is smaller than both endpoint values, exposing the blind spot of 'checking only the endpoints', and leads students to turn 'holds on the whole interval' (区间恒成立) into 'the minimum on the closed interval is nonnegative'."
 
-| 教学环节（时长） | 教师活动 / 关键提问 | 学生活动 / 预期反应 | 设计意图（须绑定数学原理与具体痛点） | 对应目标 / 评价点 |
+| Teaching step (duration) | Teacher activity / key question | Student activity / expected response | Design rationale (must be tied to a mathematical principle and a specific pain point) | Corresponding objective / assessment point |
 |---|---|---|---|---|
-| 环节 1：情境与暴露错例（8 min） | 给出闭区间含参恒成立题，先展示“仅验端点”错解 | 独立尝试并辨析端点代入为何漏解 | 制造认知冲突，揭示端点值不等于区间最小值 | 能口头指出反例点 $x=1$ |
-| 环节 2：通法提炼与边界对比（15 min） | 对比配方、导数、参数分离三种解法 | 小组比较各方法失效条件 | 明确参数分离需先讨论分母符号，防止盲目相除 | 能正确完成变式 1 的分类讨论 |
+| Step 1: context and exposing the error example (8 min) | Give a parametric always-holds problem on a closed interval; first show the wrong solution that "checks only the endpoints" | Attempt independently and work out why substituting endpoints misses solutions | Create cognitive conflict; reveal that endpoint values are not the minimum on the interval | Can point out the counterexample point $x=1$ orally |
+| Step 2: distilling the general method and contrasting boundaries (15 min) | Compare three methods: completing the square, derivatives, separating the parameter | Groups compare the conditions under which each method fails | Make clear that separating the parameter requires first discussing the sign of the denominator, to prevent blind division | Can correctly complete the case analysis in Variant 1 |
 
-## 4. 最低成果、常见坑与答辩要点
-- **最低成果**：无数据时完成可核查的多解法比较、正确的错例诊断与纠错、带评价标准的完整教学设计（标明“预期表现”）；有真实数据时补充采集权限、抽样、评价工具与混杂因素说明。
-- **常见翻车点**：① 题目过大（如“核心素养在高中数学中的培养策略”）；② 写成纯教案缺少数学原理与方法边界分析；③ 设计意图全是空泛套话；④ 用 GeoGebra 只演示动画不分析认知突破机制；⑤ 构造错例被写成“调研发现某校学生普遍犯错”。
-- **答辩要点**：能独立讲清核心数学定理与方法失效条件、为何该教学环节能针对该错因、若课堂时间减半如何取舍。
+In Chinese output, the table headers are 教学环节（时长） | 教师活动 / 关键提问 | 学生活动 / 预期反应 | 设计意图 | 对应目标 / 评价点.
 
-## 5. 均衡难度题目库（L2 默认，无实习可行）
+## 4. Minimum deliverables, common pitfalls and defense points
+- **Minimum deliverables**: without data, a checkable comparison of multiple solution methods, a correct diagnosis and remediation of error examples, and a complete lesson design with assessment criteria (labeled "expected performance" (预期表现)); with real data, add the collection authorization, sampling, assessment instruments and an account of confounding factors.
+- **Common failure points**: ① topic too large (e.g. "Strategies for cultivating core competencies in high school mathematics"); ② written as a mere lesson plan, lacking mathematical principles and analysis of method boundaries; ③ design rationales that are all empty clichés; ④ using GeoGebra only to show animations without analyzing the mechanism of the cognitive breakthrough; ⑤ constructed error examples written up as "a survey found that students at some school commonly make this error".
+- **Defense points**: explain independently the core mathematical theorem and the conditions under which the method fails, why the teaching step targets that cause of error, and what to keep or cut if class time is halved.
 
-### 一、知识点深度剖析 + 教学设计类
-1. 高中导数应用中“最值问题”的难点分析与教学策略研究
-2. 高中“函数与方程”思想在解题教学中的渗透研究
-3. 高中立体几何中“空间向量法”与“综合法”的比较及教学选择
-4. 高中解析几何“设而不求”思想的教学研究
-5. 高中“三角函数图像与性质”难点突破的教学设计
-6. 高中“数列求和”中错位相减与裂项相消的教学比较
-7. 初中“二次函数”图像变换的教学难点与对策研究
-8. 高中“概率”中“至少”“恰好”类问题的解题教学研究
+## 5. Balanced-difficulty topic bank (L2 default, feasible without a practicum)
 
-### 二、方法 / 策略融入类
-9. 问题链教学在高中“导数的应用”中的设计研究（有真实实施材料时可改为实践研究）
-10. 变式教学在高中“圆锥曲线”定义与性质教学中的应用
-11. 数形结合思想在高中“不等式”教学中的应用研究
-12. 数形结合在“函数零点问题”教学中的运用
-13. 问题驱动下高中“直线与圆的位置关系”教学设计
+### I. In-depth analysis of a knowledge point + lesson design
+1. Analysis of difficulties and teaching strategies for "extremum problems" (最值问题) in applications of derivatives in high school
+2. Infusing the idea of "functions and equations" (函数与方程思想) into problem-solving teaching in high school
+3. Comparison of the "spatial vector method" (空间向量法) and the "synthetic method" (综合法) in high school solid geometry, and the teaching choice between them
+4. Teaching research on the idea of "set up but do not solve" (设而不求) in high school analytic geometry
+5. Lesson design for overcoming difficulties in "graphs and properties of trigonometric functions" in high school
+6. Teaching comparison of shifted subtraction (错位相减) and telescoping (裂项相消) in "summation of sequences" in high school
+7. Teaching difficulties and countermeasures for graph transformations of "quadratic functions" in junior high school
+8. Problem-solving teaching for "at least" (至少) and "exactly" (恰好) problems in high school "probability"
 
-### 三、信息技术辅助分析类
-14. 利用 GeoGebra 突破高中“空间几何体截面”教学难点的研究
-15. GeoGebra 辅助下“函数图像变换”的探究式教学设计
-16. 动态软件支持下高中“椭圆定义”的教学设计研究（有实施材料时可研究实践）
+### II. Integrating methods / strategies
+9. Design research on problem-chain teaching (问题链教学) in "applications of the derivative" in high school (may become practice research if real implementation material exists)
+10. Application of variation teaching (变式教学) to the definitions and properties of "conic sections" in high school
+11. Application of combining numbers and shapes (数形结合) in teaching "inequalities" in high school
+12. Using combining numbers and shapes in teaching "zeros of functions" problems
+13. Problem-driven lesson design for "positional relationship between a line and a circle" in high school
 
-### 四、题型与解题教学类
-17. 高中导数应用中“恒成立问题”的解题策略与教学研究
-18. 高中解析几何“弦长问题”的通法教学研究
-19. 高中立体几何“垂直关系”证明的常见误区与教学对策
-20. 高中函数题中“分类讨论”思想的教学研究
+### III. Analysis assisted by information technology
+14. Using GeoGebra to overcome teaching difficulties with "cross-sections of solids" in high school
+15. GeoGebra-assisted inquiry-based lesson design for "transformations of function graphs"
+16. Lesson design research on the "definition of the ellipse" in high school supported by dynamic software (may study practice if implementation material exists)
 
-> **选题提示**：优先带“难点分析”“方法比较”“误区与对策”“思想渗透”的题目；高中内容思维量更适合本科论文，初中题需选综合度较高的专题；题目不得暗示未进行的教学实验。
+### IV. Problem types and problem-solving teaching
+17. Problem-solving strategies and teaching research for "always-holds problems" (恒成立问题) in applications of derivatives in high school
+18. Teaching the general method for "chord-length problems" (弦长问题) in high school analytic geometry
+19. Common misconceptions and teaching countermeasures in proofs of "perpendicularity relations" in high school solid geometry
+20. Teaching research on the idea of "case analysis" (分类讨论) in high school function problems
+
+> **Topic tip**: prefer topics with "analysis of difficulties", "comparison of methods", "misconceptions and countermeasures" or "infusion of mathematical ideas"; high school content carries a thinking load better suited to an undergraduate thesis, and junior high topics should be fairly integrative; the title must not imply a teaching experiment that was not carried out.

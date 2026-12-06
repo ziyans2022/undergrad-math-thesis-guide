@@ -1,107 +1,107 @@
-# 代码生成、复现与代码审阅工作流
+# Code Generation, Reproduction and Code Review Workflow
 
-## 1. 适用边界
+## 1. Scope
 
-**触发**：写算法/统计脚本、改写或调试已有代码、复现论文某张表或图、把 notebook 整理成交付代码、核对论文数字与代码输出是否一致。
+**Triggers**: writing algorithm/statistics scripts, rewriting or debugging existing code, reproducing a table or figure from a paper, tidying a notebook into deliverable code, checking whether numbers in the thesis match code output.
 
-**允许**：给出完整可运行的代码。代码是研究工具，不属于"代写论文正文"。
+**Allowed**: giving complete, runnable code. Code is a research tool and does not count as "ghostwriting the thesis text".
 
-**不可降低**：学生必须能逐段解释核心语句为何这样写；代码必须能被第三方按附录命令跑出同样的表；**未运行的代码一律标注 `[未运行]`，不得报告任何耗时、迭代次数、$p$ 值或准确率**。
+**Never lowered**: the student must be able to explain, block by block, why the core statements are written as they are; a third party must be able to reproduce the same tables from the commands in the appendix; **any code that was not run is labeled `[未运行]` (English output: `[not run]`), and no timing, iteration count, $p$ value or accuracy may be reported for it**.
 
-**不生成**：伪造运行日志、伪造随机结果、规避查重的改写脚本、抓取未授权数据的爬虫。
+**Never generated**: fake run logs, fake random results, rewriting scripts meant to evade plagiarism checks (查重), scrapers that collect unauthorized data.
 
-## 2. 语言与依赖选择
+## 2. Choice of language and dependencies
 
-| 场景 | 首选 | 说明 |
+| Scenario | First choice | Notes |
 |---|---|---|
-| 数值算法、收敛/误差实验 | Python 3.10+ 标准库 | 小规模问题不必引入 numpy，纯标准库最易复现 |
-| 大规模数值、矩阵运算 | Python + NumPy | 禁止用 `inv(A)` 解线性方程组，见第 5 节 |
-| 统计建模与三线表 | R（`modelsummary`/`broom`）或 Python（`statsmodels`） | 学校或导师指定软件时以指定为准 |
-| 学校要求 MATLAB | MATLAB | 需在附录写明版本与工具箱；`\` 与 `pinv` 的行为差异要说明 |
+| Numerical algorithms, convergence/error experiments | Python 3.10+ standard library | Small problems do not need numpy; the pure standard library is easiest to reproduce |
+| Large-scale numerics, matrix computation | Python + NumPy | Never solve linear systems with `inv(A)`; see §5 |
+| Statistical modeling and three-line tables | R (`modelsummary`/`broom`) or Python (`statsmodels`) | If the school or supervisor specifies software, use it |
+| School requires MATLAB | MATLAB | State the version and toolboxes in the appendix; explain the behavioral difference between `\` and `pinv` |
 
-版本约束：`requirements.txt` 或 `environment.yml` 固定到次版本号（如 `numpy==1.26.*`），附录写运行命令与硬件。
+Version constraints: pin `requirements.txt` or `environment.yml` to the minor version (e.g. `numpy==1.26.*`); the appendix gives the run commands and hardware.
 
-## 3. 交付目录结构
+## 3. Deliverable directory structure
 
 ```text
 code/          01_clean.py  02_eda.py  03_model.py  04_diagnostics.py  05_tables.py
-data/          raw/  （只读，附下载脚本与许可说明）  processed/
-results/       *.csv  *.json   ← 论文表格的唯一数据来源
-figures/       *.pdf（矢量），不提交 png 截图
-README.md      运行顺序、依赖、预计耗时、每个脚本的输入输出
-run_all.sh     一键复现全部表与图
+data/          raw/  (read-only, with download script and license note)  processed/
+results/       *.csv  *.json   ← the single data source for the thesis tables
+figures/       *.pdf (vector); do not commit png screenshots
+README.md      run order, dependencies, expected runtime, inputs and outputs of each script
+run_all.sh     reproduce all tables and figures in one step
 ```
 
-规则：**一个脚本只做一件事**；中间产物一律落盘为 CSV/JSON，不在内存里"传着用"；正文表格只从 `results/` 取数，不手工重打。
+Rules: **one script does one thing**; all intermediate products are written to disk as CSV/JSON, never "passed along in memory"; tables in the text take numbers only from `results/`, never retyped by hand.
 
-## 4. 可复现四件套
+## 4. The four reproducibility essentials
 
-| 要素 | 最低要求 |
+| Element | Minimum requirement |
 |---|---|
-| 种子 | 记录基础种子；多场景/并行时用 `SeedSequence(base).spawn(k)` 派生，禁止全局 `np.random.seed` |
-| 环境 | Python/R 版本、关键包版本、操作系统；涉及计时时还要记 CPU 型号与线程数 |
-| 参数 | 全部超参从命令行或配置文件读入，不写死魔数；实际取值随结果一起落盘 |
-| 输出 | 每次运行生成带时间戳的 JSON 元数据（参数、种子、版本），与 CSV 同目录 |
+| Seed | Record the base seed; for multiple scenarios / parallel runs, derive with `SeedSequence(base).spawn(k)`; never use the global `np.random.seed` |
+| Environment | Python/R version, key package versions, operating system; when timing is involved, also record CPU model and thread count |
+| Parameters | All hyperparameters are read from the command line or a config file, no hard-coded magic numbers; the values actually used are saved together with the results |
+| Output | Each run produces timestamped JSON metadata (parameters, seed, versions) in the same directory as the CSV |
 
-运行记录块（放进论文附录或实验章末尾）：
+Run-record block (put it in the thesis appendix or at the end of the experiment chapter; in Chinese output the heading is `### 运行记录` and the field names are translated):
 
 ```markdown
-### 运行记录
-- 环境：Python 3.11.6 / NumPy 1.26.4 / Windows 11 / 8 核
-- 命令：`python code/03_model.py --alpha 0.05 --seed 20260101 --out results`
-- 种子：20260101，`SeedSequence` 派生 4 个场景子种子
-- 输出：`results/mc_coverage.csv`（12 行）、`results/model_fit.json`
-- 异常与说明：算例 $(x-1)^3$ 在 Newton 法下退化为线性收敛，见正文 4.2 节
+### Run record
+- Environment: Python 3.11.6 / NumPy 1.26.4 / Windows 11 / 8 cores
+- Command: `python code/03_model.py --alpha 0.05 --seed 20260101 --out results`
+- Seed: 20260101, 4 scenario sub-seeds derived with `SeedSequence`
+- Output: `results/mc_coverage.csv` (12 rows), `results/model_fit.json`
+- Anomalies and notes: the test problem $(x-1)^3$ degrades to linear convergence under Newton's method; see Section 4.2 of the text
 ```
 
-## 5. 数值实现红线（信计）
+## 5. Numerical implementation red lines (information and computing science)
 
-1. **不要 `inv(A)`**。解 $Ax=b$ 用 `np.linalg.solve`；最小二乘用 `lstsq`（QR/SVD），正规方程会把条件数平方。
-2. **警惕灾难性抵消**：大数相减、`exp` 溢出、方差的一步公式。需要时改用 `log-sum-exp`、`math.fsum` 或中心化后计算。
-3. **显式声明误差度量**：二分法用区间半宽，迭代法用 $|x_k-x^*|$；无真解时用步长 $|x_{k+1}-x_k|$ 只能作为**代理**，必须在文中说明。
-4. **停止准则要写清是哪一个**：$|f(x)|<\varepsilon$ 与 $|x_{k+1}-x_k|<\varepsilon$ 不等价，多重根或平坦区上前者会在真误差仍很大时误判收敛。
-5. **EOC 不可在舍入污染区报数**：误差接近 $10^{-15}$ 时 $\ln(e_{k+1}/e_k)$ 全是噪声，实测 $p$ 会虚高；可用误差点不足 3 个时应当留空，不能硬凑。
-6. **发散要返回状态而不是崩溃**：检测 `inf`/`nan`、导数下溢、迭代点爆炸，返回 `converged / max_iter / singular / stagnated / diverged` 之一。
-7. **计时不是主指标**：墙钟时间受机器与负载支配，主报函数/导数求值次数；若报时间，须预热、重复 $\ge 5$ 次、报中位数与四分位距，并关闭多线程。
-8. **停止条件与实验达标条件分列**：`status=converged` 只说"算法按自己的准则停了"，不等于"达到论文声称的误差"。跨方法比较必须用**同一个前向误差目标**，并报告达标所需迭代/求值次数。CSV 至少分列：近似解、残差、真误差、误差上界、停止原因、是否达标。
-9. **区间判定不要用乘积**：二分法端点用 `fa * fb > 0` 判同号，在 $|f|\sim10^{-200}$ 时会下溢为 0，把"无根"误判成"可二分"；直接比较符号。求根循环把收敛判定放在更新之后，否则最后一步恰好落到根上会被记成 `max_iter`。
+1. **No `inv(A)`**. Solve $Ax=b$ with `np.linalg.solve`; for least squares use `lstsq` (QR/SVD); the normal equations square the condition number.
+2. **Beware catastrophic cancellation**: subtracting large numbers, `exp` overflow, the one-pass variance formula. When needed, switch to `log-sum-exp`, `math.fsum`, or compute after centering.
+3. **Declare the error measure explicitly**: bisection uses the interval half-width, iterative methods use $|x_k-x^*|$; without the true solution, the step $|x_{k+1}-x_k|$ is only a **proxy**, and this must be stated in the text.
+4. **State which stopping criterion is used**: $|f(x)|<\varepsilon$ and $|x_{k+1}-x_k|<\varepsilon$ are not equivalent; at multiple roots or on flat regions the former declares convergence while the true error is still large.
+5. **Never report EOC in the rounding-contaminated region**: when the error approaches $10^{-15}$, $\ln(e_{k+1}/e_k)$ is pure noise and the measured $p$ is inflated; when fewer than 3 usable error points remain, leave it blank rather than forcing a value.
+6. **Divergence returns a status instead of crashing**: detect `inf`/`nan`, derivative underflow and exploding iterates, and return one of `converged / max_iter / singular / stagnated / diverged`.
+7. **Timing is not the main metric**: wall-clock time is dominated by the machine and its load; report mainly the number of function/derivative evaluations; if time is reported, warm up, repeat $\ge 5$ times, report the median and interquartile range, and disable multithreading.
+8. **List the stopping condition and the experiment's acceptance condition separately**: `status=converged` only says "the algorithm stopped by its own criterion", not "it reached the error the thesis claims". Cross-method comparisons must use **the same forward-error target** and report the iterations/evaluations needed to reach it. The CSV must have at least separate columns for: approximate solution, residual, true error, error bound, stop reason, whether the target was achieved.
+9. **Do not use a product for the bracket test**: in bisection, testing same sign at the endpoints with `fa * fb > 0` underflows to 0 when $|f|\sim10^{-200}$, misjudging "no root" as "bisectable"; compare signs directly. In root-finding loops, place the convergence test after the update, otherwise a final step that lands exactly on the root is recorded as `max_iter`.
 
-可直接改用的骨架见 `assets/templates/convergence_study.py`（已实现上述 3–9 条，并输出逐步轨迹）。一维热方程的空间阶/时间阶/CFL 见 `assets/templates/heat_equation_study.py`。
+A directly adaptable skeleton is `assets/templates/convergence_study.py` (implements items 3–9 above and outputs a step-by-step trace). For the spatial order / temporal order / CFL of the 1D heat equation, see `assets/templates/heat_equation_study.py`.
 
-## 6. 统计实现红线（统计）
+## 6. Statistical implementation red lines (statistics)
 
-**先分流：参数推断还是预测评估。** 参数推断关心系数、效应量与标准误，核心风险是异方差、遗漏变量与把相关写成因果；预测评估关心泛化误差，核心风险是切分与预处理泄漏。两条流程的检查表不同，先问"论文的结论句是'X 每增加一单位，Y 平均变化多少'，还是'模型对新样本预测得多准'"。
+**Triage first: parameter inference or predictive evaluation.** Parameter inference cares about coefficients, effect sizes and standard errors; its core risks are heteroskedasticity, omitted variables, and writing correlation as causation. Predictive evaluation cares about generalization error; its core risks are splitting and preprocessing leakage. The two workflows have different checklists; first ask whether the thesis's concluding sentence is "for each one-unit increase in X, Y changes on average by how much" or "how accurately the model predicts new samples".
 
-- **参数推断**：报告点估计、普通 SE 与稳健 SE（异方差用 HC3）、95% CI、$n$ 与缺失处理；异方差下不能只报 OLS 的 SE。模板见 `assets/templates/heteroskedastic_regression.py`（含 BP、Cook、自动三线表与覆盖率模拟）。
-- **预测评估**：先按研究设计选分层/分组/时间切分，再用 `Pipeline` 把填补、标准化、特征选择放进训练折；阈值只在验证折选，测试集只评估一次。模板见 `assets/templates/leakage_safe_classification.py`。
+- **Parameter inference**: report the point estimate, conventional SE and robust SE (HC3 under heteroskedasticity), 95% CI, $n$ and the handling of missing data; under heteroskedasticity never report only the OLS SE. Template: `assets/templates/heteroskedastic_regression.py` (with BP, Cook, automatic three-line table and coverage simulation).
+- **Predictive evaluation**: first choose a stratified/grouped/time-ordered split according to the study design, then use a `Pipeline` to put imputation, standardization and feature selection inside the training folds; choose thresholds only on validation folds, and evaluate on the test set only once. Template: `assets/templates/leakage_safe_classification.py`.
 
-| 检查项 | 常用做法 / 经验阈值 | 必须写进论文的内容 |
+| Check | Common practice / rule-of-thumb threshold | What must be written in the thesis |
 |---|---|---|
-| 切分 | 先划分训练/测试，再在训练集内拟合标准化与填补；时间序列按时间滚动切分 | 切分方式、各集样本量、是否分层 |
-| 多重共线性 | VIF $>5$ 关注，$>10$ 严重 | VIF 表与处理方式（剔除/合并/正则化） |
-| 强影响点 | Cook 距离 $>4/n$ 逐个核查 | 检出个数、是否敏感性分析 |
-| 异方差 | 残差 vs 拟合值图 + Breusch–Pagan | 检验统计量、$p$ 值、是否改用稳健标准误 |
-| 自相关 | 残差 ACF/PACF + Ljung–Box（滞后阶取 $\min(10, n/5)$） | 滞后阶、统计量、$p$ 值 |
-| 分类 | 类别比例、PR-AUC、召回率、Brier 分数与校准曲线 | 不平衡处理是否只在训练集内做 |
-| 缺失 | 报告缺失率；$>5\%$ 需说明机制，$>40\%$ 考虑剔除并论证 | 机制假设（MCAR/MAR/MNAR）与填补模型 |
-| 模拟研究 | $B\ge 1000$，报 MCSE $=\sqrt{\hat p(1-\hat p)/B}$；数据流与 bootstrap 流分离 | $B$、种子、DGP 参数、有效/失败数、MCSE |
-| 区间比较 | 同一份样本上算配对差，报差值与 MCSE | 配对覆盖率差、配对 MCSE，而非两条独立覆盖率之差 |
+| Splitting | Split train/test first, then fit standardization and imputation within the training set; time series use rolling splits in time order | Splitting method, sample size of each set, whether stratified |
+| Multicollinearity | VIF $>5$ needs attention, $>10$ is severe | VIF table and treatment (drop / merge / regularize) |
+| Influential points | Check each point with Cook's distance $>4/n$ | Number detected, whether a sensitivity analysis was done |
+| Heteroskedasticity | Residuals vs. fitted plot + Breusch–Pagan | Test statistic, $p$ value, whether robust standard errors were used |
+| Autocorrelation | Residual ACF/PACF + Ljung–Box (lag $\min(10, n/5)$) | Lag, statistic, $p$ value |
+| Classification | Class proportions, PR-AUC, recall, Brier score and calibration curve | Whether imbalance handling was done only within the training set |
+| Missing data | Report missingness rate; $>5\%$ requires explaining the mechanism, $>40\%$ consider dropping and justify | Mechanism assumption (MCAR/MAR/MNAR) and imputation model |
+| Simulation studies | $B\ge 1000$, report MCSE $=\sqrt{\hat p(1-\hat p)/B}$; separate data stream from bootstrap stream | $B$, seed, DGP parameters, valid/failed counts, MCSE |
+| Interval comparison | Compute paired differences on the same samples; report the difference and its MCSE | Paired coverage difference and paired MCSE, not the difference of two independent coverages |
 
-**报告精度**：系数与 OR 保留 2–3 位小数，CI 与点估计同精度，$p<0.001$ 统一写作 `<0.001`，**不得出现 `p=0.000`**；表注写 $n$、检验方法、单双侧与参照组。
+**Reporting precision**: coefficients and ORs to 2–3 decimals, CIs at the same precision as point estimates, $p<0.001$ uniformly written as `<0.001`, **`p=0.000` must never appear**; table notes give $n$, the test, one- or two-sided, and the reference group.
 
-可直接改用的骨架见 `assets/templates/mc_simulation.py`（覆盖率、有效/失败数、配对差、BCa 退化状态与数据/重抽样分离均已实现）。
+A directly adaptable skeleton is `assets/templates/mc_simulation.py` (coverage, valid/failed counts, paired differences, BCa degeneracy status and data/resampling separation are all implemented).
 
-**随机流纪律**：数据生成与重抽样必须用两个独立子流（`SeedSequence(...).spawn(2)`）。共用一条流时，把 bootstrap 次数从 500 改成 1000 会连带改变后续样本，于是"方法差异"里混进了"样本变了"。验收标准：只改 `--boot`，数据指纹必须逐位不变。
+**Random-stream discipline**: data generation and resampling must use two independent substreams (`SeedSequence(...).spawn(2)`). With one shared stream, changing the number of bootstrap replicates from 500 to 1000 also changes the subsequent samples, so "sample changed" gets mixed into "method difference". Acceptance criterion: changing only `--boot` must leave the data fingerprint bit-for-bit unchanged.
 
-## 7. 图表规范（中文论文高频翻车点）
+## 7. Figure conventions (a frequent failure point in Chinese theses)
 
 ```python
 import matplotlib
-matplotlib.use("Agg")                      # 无图形界面环境必须设置
+matplotlib.use("Agg")                      # required in environments without a GUI
 import matplotlib.pyplot as plt
 
 plt.rcParams["font.sans-serif"] = ["Noto Sans CJK SC", "SimHei", "Microsoft YaHei", "DejaVu Sans"]
-plt.rcParams["axes.unicode_minus"] = False  # 否则负号显示成方块
+plt.rcParams["axes.unicode_minus"] = False  # otherwise minus signs render as boxes
 plt.rcParams["figure.dpi"] = 120
 plt.rcParams["savefig.dpi"] = 300
 plt.rcParams["savefig.bbox"] = "tight"
@@ -109,33 +109,33 @@ plt.rcParams["axes.grid"] = True
 plt.rcParams["grid.alpha"] = 0.3
 ```
 
-硬性要求：**保存为 PDF/EPS 矢量图**，不粘贴屏幕截图；一图只讲一个结论；双对数图画出理论斜率参考线；误差棒注明是标准差、标准误还是 95% CI；配色用色盲友好方案（如 Okabe–Ito：`#0072B2 / #D55E00 / #009E73 / #CC79A7`）；图注写清 $n$、随机种子（若涉及随机）与坐标轴单位。
+Hard requirements: **save as PDF/EPS vector graphics**, never paste screenshots; one figure makes one point; log–log plots draw a reference line with the theoretical slope; error bars state whether they are standard deviation, standard error or 95% CI; use a colorblind-friendly palette (e.g. Okabe–Ito: `#0072B2 / #D55E00 / #009E73 / #CC79A7`); captions give $n$, the random seed (if randomness is involved) and axis units.
 
-自检：把图导出后**实际打开检查中文是否变成方块**，不要只看代码没报错就认为没问题。
+Self-check: after exporting, **actually open the figure and check whether Chinese characters have turned into boxes** (方块字); do not assume all is well just because the code raised no error.
 
-## 8. 代码审阅清单（对已有代码）
+## 8. Code review checklist (for existing code)
 
-| # | 检查点 | 不合格表现 |
+| # | Check | Failing sign |
 |---|---|---|
-| 1 | 能否一键复现论文中的表/图 | 只能手工改参数跑 |
-| 2 | 是否固定并记录种子 | 每次结果不同却未说明 |
-| 3 | 预处理是否泄漏到测试集 | 全量标准化后再切分 |
-| 4 | 对比是否公平 | 停止准则、预算、初值不一致 |
-| 5 | 有无失败/边界用例 | 只展示收敛良好的算例 |
-| 6 | 数值是否稳定 | 用 `inv`、正规方程、未处理溢出 |
-| 7 | 结果是否落盘 | 只有 `print`，数字靠手抄 |
-| 8 | 是否残留调试代码 | 注释掉的旧结果、`TODO` |
-| 9 | 图表是否矢量且中文正常 | png 截图、方块字 |
-| 10 | README 是否可照做 | 缺依赖版本或缺运行顺序 |
+| 1 | Can the thesis tables/figures be reproduced in one step | Only by manually editing parameters and rerunning |
+| 2 | Are seeds fixed and recorded | Results differ every time with no explanation |
+| 3 | Does preprocessing leak into the test set | Standardizing on the full data before splitting |
+| 4 | Is the comparison fair | Inconsistent stopping criteria, budgets, initial values |
+| 5 | Are there failure/boundary cases | Only well-converging test problems are shown |
+| 6 | Is it numerically stable | Uses `inv`, normal equations, unhandled overflow |
+| 7 | Are results written to disk | Only `print`; numbers copied by hand |
+| 8 | Is debugging code left over | Commented-out old results, `TODO` |
+| 9 | Are figures vector graphics with correct Chinese text | png screenshots, boxes instead of characters |
+| 10 | Can the README be followed as written | Missing dependency versions or run order |
 
-## 9. 与论文数字对账
+## 9. Reconciling with the numbers in the thesis
 
-正文、表格、图注中的每个数字都必须能追溯到 `results/` 下的某个 CSV 行。做法：表注写"数据来源：`results/xxx.csv`，由 `code/0x_*.py` 生成，参数见附录 A"。禁止在 Word 里手改数值后不回写脚本——这是答辩现场最容易被抓的硬伤。
+Every number in the text, tables and captions must be traceable to a row of some CSV under `results/`. Practice: the table note says "Data source: `results/xxx.csv`, generated by `code/0x_*.py`, parameters in Appendix A" (Chinese: 数据来源：`results/xxx.csv`，由 `code/0x_*.py` 生成，参数见附录 A). Never hand-edit a value in Word without writing it back into the script; this is the hard flaw most easily caught at the defense.
 
-可用 `python scripts/quality_gate.py audit 正文.md --results results/` 做一遍机械核对：它把草稿中的小数、百分数与科学计数法按其显示精度（Decimal 精确比对）与结果文件核对，列出对不上的数值所在行。默认跳过整数（章节号、年份、页码），需要时加 `--include-integers`。
+Use `python scripts/quality_gate.py audit draft.md --results results/` for a mechanical check: it compares decimals, percentages and scientific notation in the draft against the result files at their displayed precision (exact Decimal comparison) and lists the lines with values that do not match. Integers (section numbers, years, page numbers) are skipped by default; add `--include-integers` when needed.
 
-表格引用多时加 `--keyed`，按**文件 / 行键 / 列名**核对：正文行里出现的结果表行键（如方法名 A/B）决定这一行该从哪一行结果取值。把 A 的覆盖率抄成 B 的数时，报告会给出"该数值出现在 coverage.csv 第 3 行、行键 B 的 coverage 列，而本行键为 A"，直接定位错行错列。对账通过不等于结论正确，只说明"没有抄错数"；`1e-13` 与 `0` 不再因为容差被当成相等。
+When there are many table references, add `--keyed` to check by **file / row key / column name**: the results row key that appears on a line of the text (e.g. method name A/B) decides which results row that line's values must come from. When A's coverage is copied as B's number, the report says (in Chinese, since `audit` diagnostics are printed in Chinese) that the value appears in row 3 of coverage.csv, row key B, column coverage, while this line's key is A, pinpointing the wrong row or column directly. Passing the reconciliation does not mean the conclusion is correct, only that "no number was miscopied"; `1e-13` and `0` are no longer treated as equal because of a tolerance.
 
-## 10. 常见坑速查
+## 10. Quick list of common pitfalls
 
-一是"跑通即完成"，没有基线、没有失败用例；二是把单次墙钟时间当加速比；三是 notebook 单元格顺序混乱，重启后无法复现；四是样本量、种子、参数只存在于聊天记录里；五是中文图表全是方块字，导 pdf 后才发现；六是正文数字与代码输出差一位小数，且说不清哪边对；七是把 `converged` 当成"达到精度"，把残差达标当误差达标；八是数据生成与 bootstrap 共用一个随机流，改重抽样次数连带改了样本；九是做预测时先全量标准化再切分，或让同一受试者跨折。
+One, "it runs, so it is done", with no baseline and no failure case; two, treating a single wall-clock time as a speedup; three, notebook cells run out of order, so it cannot be reproduced after a restart; four, sample size, seed and parameters exist only in the chat history; five, all Chinese text in figures shows as boxes, discovered only after exporting to PDF; six, numbers in the text differ from code output in one decimal place, and nobody can say which is right; seven, treating `converged` as "reached the accuracy", and residual-target-met as error-target-met; eight, data generation and bootstrap share one random stream, so changing the number of resamples also changes the sample; nine, standardizing on the full data before splitting in a prediction task, or letting the same subject span folds.

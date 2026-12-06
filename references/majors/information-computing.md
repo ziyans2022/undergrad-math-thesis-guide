@@ -1,103 +1,103 @@
-# 信息与计算科学
+# Information and Computing Science (信息与计算科学)
 
-## 1. 核心定位与章节蓝图
-- **定位**：**数学问题建模 + 算法原理与收敛/误差分析 + 可复现实现 + 公平定量对比 + 边界与失败案例剖析**。不能写成纯软件开发说明书，也不能只有代码截图而无数学分析。
-- **机器学习 / 智能优化选题“拉回数学底色”规则**：若学生选题涉及神经网络、XGBoost、遗传算法、粒子群等偏工程方法，必须要求论文包含：① 目标函数 / 损失函数与正则项的精确数学表达；② 核心更新规则或梯度/分裂增益推导；③ 与经典数学基线（如逻辑回归、岭回归、经典数值法）在同数据切分下的公平对比；④ 关键超参数（步长/学习率、正则系数、种群规模）的敏感性与失效分析，禁止写成“调包跑通 + 贴准确率截图”。
+## 1. Core positioning and chapter blueprint
+- **Positioning**: **mathematical modeling of the problem + algorithmic principles and convergence/error analysis + reproducible implementation + fair quantitative comparison + analysis of boundary and failure cases**. The thesis must not read as a pure software development manual, nor consist of code screenshots without mathematical analysis.
+- **Rule for "pulling machine learning / intelligent optimization topics back to their mathematical core"**: if the topic involves engineering-leaning methods such as neural networks, XGBoost, genetic algorithms or particle swarm optimization, the thesis must include: ① a precise mathematical expression of the objective/loss function and regularization term; ② a derivation of the core update rule, or of the gradient / split gain; ③ a fair comparison against classical mathematical baselines (e.g. logistic regression, ridge regression, classical numerical methods) under the same data split; ④ sensitivity and failure analysis of key hyperparameters (step size / learning rate, regularization coefficient, population size). Never let it become "call a library, get it to run, paste an accuracy screenshot" (调包跑通 + 贴准确率截图).
 
-## 2. 标准伪代码、经验收敛阶（EOC）与代码附录规范
-### 标准算法伪代码骨架
+## 2. Standard pseudocode, empirical order of convergence (EOC), and code appendix conventions
+### Standard algorithm pseudocode skeleton
 ```text
-Algorithm 1: <算法名称>
-Input:  目标函数 f (及导数 f')，初值/区间 x0，容差 tol，最大迭代数 N_max
-Output: 近似解 x_k，状态 flag (converged / max_iter / singular)
-1. 初始化 k ← 0，记录函数求值计数 evals ← 0
+Algorithm 1: <algorithm name>
+Input:  objective function f (and derivative f'), initial value/interval x0, tolerance tol, maximum iterations N_max
+Output: approximate solution x_k, status flag (converged / max_iter / singular)
+1. Initialize k ← 0, function-evaluation counter evals ← 0
 2. while k < N_max:
-3.     检查奇异/退化条件（如 |f'(x_k)| < eps），若触发则返回 singular
-4.     计算更新步并记录 evals
-5.     if 满足停止准则（如 |f(x_{k+1})| < tol 或 |x_{k+1}-x_k| < tol）: return x_{k+1}, converged
+3.     check singular/degenerate conditions (e.g. |f'(x_k)| < eps); if triggered, return singular
+4.     compute the update step and record evals
+5.     if the stopping criterion holds (e.g. |f(x_{k+1})| < tol or |x_{k+1}-x_k| < tol): return x_{k+1}, converged
 6.     k ← k + 1
 7. return x_k, max_iter
 ```
 
-### 经验收敛阶（EOC）常用计算公式
-- **网格/步长加密型**（数值积分、ODE/PDE 差分）：步长从 $h$ 减半至 $h/2$，若误差分别为 $e_h, e_{h/2}$，则经验收敛阶
+### Common formulas for the empirical order of convergence (EOC)
+- **Mesh/step refinement** (numerical integration, ODE/PDE finite differences): halving the step from $h$ to $h/2$ with errors $e_h, e_{h/2}$ gives the empirical order
   $$p \approx \frac{\ln(e_h / e_{h/2})}{\ln 2}$$
-- **迭代求根/优化型**（已知真解 $x^*$，误差 $e_k = |x_k - x^*|$）：
+- **Iterative root-finding/optimization** (true solution $x^*$ known, error $e_k = |x_k - x^*|$):
   $$p \approx \frac{\ln(e_{k+1}/e_k)}{\ln(e_k/e_{k-1})}$$
-  （绘制 $\log e_k$ 对迭代步或 $\log e_h$ 对 $\log h$ 的双对数图，并在图注标明理论斜率参考线。）
+  (Plot $\log e_k$ against the iteration count, or $\log e_h$ against $\log h$ on log–log axes, and mark a reference line with the theoretical slope in the caption.)
 
-### 代码仓库与论文附录清单（正文不贴大段原始代码）
-正文只放核心伪代码与关键结果图表；附录或配套仓库提供：`README.md`（运行命令与硬件说明）、依赖版本（如 `requirements.txt` / MATLAB 版本）、固定随机种子说明、复现核心表/图的单一入口脚本。
+### Code repository and thesis appendix checklist (no long raw code in the main text)
+The main text contains only the core pseudocode and key result figures/tables; the appendix or companion repository provides: `README.md` (run commands and hardware description), dependency versions (e.g. `requirements.txt` / MATLAB version), a description of fixed random seeds, and a single entry-point script that reproduces the core tables/figures.
 
-### 差分格式的三件事：空间阶、时间阶、稳定性
-PDE 数值解章节最常见的错误是把两种误差混在一起测。做法是：**空间阶**固定极小时间步、步长减半，对照解析解；**时间阶**固定网格、时间步减半，对照**半离散解**（空间离散后对时间精确求解），否则空间误差会把时间阶淹没；**稳定性**把 $r=\alpha\Delta t/\Delta x^2$ 推过 $1/2$，看最大模是否指数增长而不是只看有没有出现 `nan`。可直接改用的骨架见 `assets/templates/heat_equation_study.py`（已内置三组实验与计算成本列）。
+### Three things for finite-difference schemes: spatial order, temporal order, stability
+The most common error in PDE numerical chapters is measuring two kinds of error mixed together. The correct approach: for **spatial order**, fix a very small time step, halve the mesh size, and compare with the analytic solution; for **temporal order**, fix the mesh, halve the time step, and compare with the **semi-discrete solution** (the spatially discretized system solved exactly in time), otherwise the spatial error swamps the temporal order; for **stability**, push $r=\alpha\Delta t/\Delta x^2$ past $1/2$ and check whether the maximum norm grows exponentially, rather than only checking whether `nan` appears. A directly adaptable skeleton is `assets/templates/heat_equation_study.py` (with the three experiments and a computational-cost column built in).
 
-## 3. 最低成果、常见坑与答辩要点
-- **最低成果**：可运行代码（无运行环境时提供完整可复现脚本并标明**未运行**）、至少 1 个清晰基线方法、至少 1 组公平定量对比（含误差或收敛阶）、至少 1 个边界/失败用例及数学解释。
-- **常见翻车点**：① 只贴调包黑盒结果，无数学推导；② 对比不公平（不同停止容差、不同初值或只挑有利算例）；③ 把单次运行时间当成普适加速比，忽略硬件波动；④ 只比迭代步数不比函数/导数求值次数；⑤ 隐瞒发散或奇异失败算例。
-- **答辩要点**：解释停止准则与误差来源（截断误差 vs. 舍入误差）、步长/初值/条件数对收敛的影响、为何某算法在失败用例中发散。
+## 3. Minimum deliverables, common pitfalls and defense points
+- **Minimum deliverables**: runnable code (without an execution environment, a complete reproducible script labeled **not run**), at least 1 clear baseline method, at least 1 fair quantitative comparison (with error or order of convergence), and at least 1 boundary/failure case with a mathematical explanation.
+- **Common failure points**: ① only black-box library results, no mathematical derivation; ② unfair comparison (different stopping tolerances, different initial values, or only favorable test problems); ③ treating a single run time as a universal speedup, ignoring hardware fluctuation; ④ comparing only iteration counts, not the number of function/derivative evaluations; ⑤ hiding divergent or singular failure cases.
+- **Defense points**: explain the stopping criterion and the sources of error (truncation error vs. rounding error), the effect of step size / initial value / condition number on convergence, and why a given algorithm diverges in the failure case.
 
-## 4. 系统开发型课题的折中路径（信计毕设高频形态）
+## 4. Compromise path for system-development topics (a very common form of 信计 graduation projects (毕设))
 
-现实中大量信计毕设是"XX 管理系统 / 推荐系统 / 小程序"。直接判"不合格"对学生没有帮助，直接认可又会让论文变成软件说明书。可执行的折中是：**系统是载体，算法内核是正文主体**。
+In practice many information and computing science graduation projects are "XX management system / recommender system / mini-program (小程序)". Declaring them "unacceptable" outright does not help the student, and accepting them outright turns the thesis into a software manual. The workable compromise: **the system is the vehicle; the algorithmic core is the body of the thesis**.
 
-### 4.1 篇幅配比
+### 4.1 Length allocation
 
-系统实现与数据库设计不超过全文 25%，且只保留与算法内核耦合的部分（数据流、调用链、关键接口各一段，不贴完整代码与界面截图）；正文 60% 以上必须回答一个可分析的问题——某算法在该场景下的误差、收敛性、复杂度或失效边界。
+System implementation and database design take no more than 25% of the thesis, and only the parts coupled to the algorithmic core are kept (one paragraph each for data flow, call chain and key interfaces; no full code and no UI screenshots). At least 60% of the main text must answer an analyzable question: the error, convergence, complexity or failure boundary of some algorithm in that scenario.
 
-### 4.2 三层验收
+### 4.2 Three-level acceptance
 
-| 层级 | 要求 | 判定 |
+| Level | Requirement | Verdict |
 |---|---|---|
-| L1 载体内核 | 系统能跑通、数据能流转 | 只是前提，不算成果 |
-| L2 数学内核 | 目标函数/损失/更新规则有推导；与至少 1 个经典基线在同数据同切分下对比；有误差或复杂度分析 | 及格线 |
-| L3 边界分析 | 参数敏感性、失败用例、退化情形（数据稀疏、冷启动、规模变化）的数学解释 | 良好以上 |
+| L1 Vehicle | The system runs end to end and data flows through it | Only a precondition, not a result |
+| L2 Mathematical core | The objective/loss/update rule is derived; compared with at least 1 classical baseline on the same data and split; error or complexity analysis | Passing line |
+| L3 Boundary analysis | Mathematical explanation of parameter sensitivity, failure cases and degenerate situations (sparse data, cold start, change of scale) | Good or above |
 
-### 4.3 章节骨架
+### 4.3 Chapter skeleton
 
-第 1 章 绪论（为什么该场景需要一个可分析的内核）→ 第 2 章 场景与数据（业务约束如何翻译成数学约束：约束条件、目标函数、评价指标）→ 第 3 章 模型与算法（推导 + 伪代码 + 复杂度）→ 第 4 章 系统设计（只写与算法耦合的数据结构、调用链与接口）→ 第 5 章 实验与对比（基线、协议、敏感性、失败用例）→ 第 6 章 结论与局限。
+Chapter 1 Introduction (why the scenario needs an analyzable core) → Chapter 2 Scenario and data (how business constraints translate into mathematical constraints: constraints, objective function, evaluation metrics) → Chapter 3 Model and algorithm (derivation + pseudocode + complexity) → Chapter 4 System design (only the data structures, call chain and interfaces coupled to the algorithm) → Chapter 5 Experiments and comparison (baselines, protocol, sensitivity, failure cases) → Chapter 6 Conclusion and limitations.
 
-### 4.4 题目命名
+### 4.4 Naming the title
 
-不要写《基于 SSM 的 XX 管理系统》，改写为《XX 场景下的 YY 算法设计与实现——以 ZZ 系统为载体》。题目里只剩框架名而没有方法名，通常说明方法部分还没想清楚。
+Do not write "An XX Management System Based on SSM" (《基于 SSM 的 XX 管理系统》); rewrite it as "Design and Implementation of a YY Algorithm for the XX Scenario: With the ZZ System as Vehicle" (《XX 场景下的 YY 算法设计与实现——以 ZZ 系统为载体》). A title that names only a framework and no method usually means the method part has not been thought through yet.
 
-### 4.5 红线与答辩追问
+### 4.5 Red lines and defense questions
 
-界面截图不能充当核心章；"系统已上线、注册用户 N 人"不能替代实验；不得把调用现成 API 说成"实现了算法"，至少要有一个环节是学生自己推导并编码的。若系统确实没有任何可分析的算法内核（纯 CRUD），必须换题，不能靠包装过关。答辩必问："这个系统里哪一步是你自己推导的？""数据量扩大 100 倍，你的方法在哪一步先失效？"
+UI screenshots cannot serve as the core chapter; "the system is live with N registered users" cannot replace experiments; calling a ready-made API must not be described as "implemented the algorithm"; at least one component must be derived and coded by the student. If the system truly has no analyzable algorithmic core (pure CRUD), the topic must change; packaging will not get it through. The defense will certainly ask: "Which step in this system did you derive yourself?" and "If the data volume grows 100-fold, at which step does your method fail first?"
 
-## 5. 均衡难度题目库（L2 默认）与标准算例
+## 5. Balanced-difficulty topic bank (L2 default) and standard test problems
 
-### 一、非线性方程与数值线性代数
-1. 二分法、割线法与 Newton 法求根的收敛阶验证及初值敏感性比较（算例：$x^2-2$、重根 $(x-1)^3$、$\arctan x$）
-2. Jacobi、Gauss–Seidel 与 SOR 迭代法求解大型稀疏线性方程组的收敛条件与松弛因子实验分析（算例：一维/二维 Poisson 离散矩阵）
-3. 条件数对高斯消去法（无主元 / 列主元）与 QR 分解数值稳定性的影响研究（算例：Hilbert 病态矩阵）
-4. 幂法、反幂法与 QR 算法求解矩阵特征值的收敛速度对比（含特征值相近退化算例）
+### I. Nonlinear equations and numerical linear algebra
+1. Verification of the order of convergence of bisection, secant and Newton's method for root-finding, and comparison of sensitivity to the initial value (test problems: $x^2-2$, the multiple root $(x-1)^3$, $\arctan x$)
+2. Convergence conditions and relaxation-factor experiments for Jacobi, Gauss–Seidel and SOR iterations on large sparse linear systems (test problems: 1D/2D Poisson discretization matrices)
+3. Effect of the condition number on the numerical stability of Gaussian elimination (no pivoting / partial pivoting) and QR decomposition (test problem: ill-conditioned Hilbert matrices)
+4. Comparison of convergence speed of the power method, inverse power method and QR algorithm for matrix eigenvalues (including a degenerate case with close eigenvalues)
 
-### 二、插值、逼近与数值微积分
-5. 等距节点与 Chebyshev 节点多项式插值对 Runge 现象的抑制效果比较（算例：$f(x)=1/(1+25x^2)$）
-6. 三次样条插值与分段线性插值的误差阶验证及边界条件影响分析
-7. 复化梯形、复化 Simpson 与 Romberg 数值积分的精度与函数求值成本比较（含弱奇异/高频振荡被积函数）
+### II. Interpolation, approximation and numerical calculus
+5. Comparison of equispaced and Chebyshev nodes in suppressing the Runge phenomenon in polynomial interpolation (test problem: $f(x)=1/(1+25x^2)$)
+6. Verification of the error order of cubic spline and piecewise linear interpolation, and analysis of the effect of boundary conditions
+7. Comparison of accuracy and function-evaluation cost of composite trapezoidal, composite Simpson and Romberg integration (including weakly singular / highly oscillatory integrands)
 
-### 三、最优化与微分方程数值解
-8. 梯度下降法（固定步长 / Armijo 线搜索）、共轭梯度法与阻尼 Newton 法在二次与 Rosenbrock 优化问题上的收敛比较
-9. 显式 Euler、改进 Euler 与经典四阶 Runge–Kutta 方法求解刚性/非刚性常微分方程的稳定性与误差分析（算例：$\dot{y}=-\lambda y$、Lotka–Volterra）
-10. 一维热传导方程显式与隐式（Crank–Nicolson）有限差分格式的稳定性条件（CFL）数值验证（显式部分可直接用 `assets/templates/heat_equation_study.py`）
+### III. Optimization and numerical solution of differential equations
+8. Convergence comparison of gradient descent (fixed step / Armijo line search), conjugate gradient and damped Newton methods on quadratic and Rosenbrock problems
+9. Stability and error analysis of explicit Euler, improved Euler and classical fourth-order Runge–Kutta methods for stiff/non-stiff ODEs (test problems: $\dot{y}=-\lambda y$, Lotka–Volterra)
+10. Numerical verification of the stability condition (CFL) for explicit and implicit (Crank–Nicolson) finite-difference schemes for the 1D heat equation (the explicit part can use `assets/templates/heat_equation_study.py` directly)
 
-### 四、图论、离散算法与科学计算应用
-11. Dijkstra、Bellman–Ford 与 A* 最短路算法在不同稀疏度图上的时间成本与适用边界比较
-12. 基于奇异值分解（SVD）的灰度图像低秩压缩：截断秩、PSNR 误差与压缩比权衡分析
+### IV. Graph theory, discrete algorithms and scientific computing applications
+11. Comparison of time cost and applicability boundaries of Dijkstra, Bellman–Ford and A* shortest-path algorithms on graphs of different sparsity
+12. Low-rank grayscale image compression based on the singular value decomposition (SVD): trade-off between truncation rank, PSNR error and compression ratio
 
-### 五、系统载体型（按第 4 节折中路径改造）
+### V. System-as-vehicle topics (reshaped by the compromise path in §4)
 
-13. 校园二手交易场景下的推荐算法设计与实现——以商品信息平台为载体（内核：协同过滤的目标函数、冷启动失效分析与基线对比）
-14. 排课约束满足问题的启发式求解与可视化系统——以院系排课工具为载体（内核：约束建模、贪心/回溯的复杂度与失败算例）
+13. Design and implementation of a recommendation algorithm for a campus second-hand trading scenario, with a product information platform as vehicle (core: objective function of collaborative filtering, cold-start failure analysis and baseline comparison)
+14. Heuristic solution and visualization system for the course-scheduling constraint satisfaction problem, with a department scheduling tool as vehicle (core: constraint modeling, complexity and failure cases of greedy/backtracking)
 
-### 六、机器学习与智能优化的数学分析（按第 1 节"拉回数学底色"规则出题）
+### VI. Mathematical analysis of machine learning and intelligent optimization (topics set by the "pull back to the mathematical core" rule in §1)
 
-15. 逻辑回归与线性 SVM 的损失函数、间隔与正则化对照：同数据同切分下的推导与公平实验（含类别不平衡时的退化表现）
-16. 梯度下降、动量法与 Adam 在病态二次函数上的收敛行为与超参敏感性（含步长过大导致发散、条件数放大的算例）
-17. 决策树分裂准则（信息增益 vs 基尼指数）与剪枝强度的偏差–方差权衡：理论分解与实验验证
-18. 遗传算法与粒子群在连续优化问题上的收敛性与种群规模敏感性——与梯度法在可微问题上的求值成本对比
-19. 核岭回归中核宽度与正则系数对泛化误差的影响：留一交叉验证曲线与理论界的对照
+15. Logistic regression vs. linear SVM: loss functions, margins and regularization; derivation and fair experiments on the same data and split (including degraded behavior under class imbalance)
+16. Convergence behavior and hyperparameter sensitivity of gradient descent, momentum and Adam on ill-conditioned quadratics (including cases where an overly large step size diverges and where the condition number amplifies)
+17. Decision-tree split criteria (information gain vs. Gini index) and pruning strength in the bias–variance trade-off: theoretical decomposition and experimental verification
+18. Convergence and population-size sensitivity of genetic algorithms and particle swarm optimization on continuous optimization problems, compared with gradient methods by evaluation cost on differentiable problems
+19. Effect of kernel width and regularization coefficient on generalization error in kernel ridge regression: leave-one-out cross-validation curves versus theoretical bounds
 
-> 这五题都要求给出目标函数/损失与更新规则的显式表达，并以经典方法（逻辑回归、岭回归、梯度法）为基线；禁止写成"调包 + 贴准确率"。
+> All five of these topics require explicit expressions for the objective/loss and the update rule, with classical methods (logistic regression, ridge regression, gradient methods) as baselines; never let them become "call a library + paste accuracy".

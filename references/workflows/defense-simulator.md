@@ -1,27 +1,31 @@
-# 答辩模拟与独立理解检查
+# Defense (答辩) Simulation and Independent-Understanding Check
 
-## 1. 答辩 5 分钟陈述提纲模板（基于真实论文内容）
-未读全文时仅依已有摘要给条件化提纲，不编造研究经历：
-1. **选题与问题（30–45 秒）**：研究什么具体数学/教学/计算/统计问题，为什么有意义。
-2. **核心方法与前提（60 秒）**：选了什么方法、为什么不选最显而易见的替代方案、关键假设是什么。
-3. **核心结果与独立工作（120 秒）**：展示 1–2 个最核心的命题/反例/实验对比表/教学设计环节，说明哪部分是自己独立推导、实现或分析的。
-4. **局限与展望（45 秒）**：诚实说明方法边界、样本/条件限制与下一步可改进之处。
+Run the simulation in the language the defense will be held in (by default, the user's input language).
 
-## 2. 四级提问体系与交互规则
-- **L1（选题与背景）**：为何选这个问题？题目范围为什么这样界定？
-- **L2（定义与原理）**：核心概念/定理的精确定义与假设是什么？符号 X 代表什么？
-- **L3（核心论证与比较）**：关键证明的这一步依据哪条定理？实验基线/教学环节为何这样设计？与替代方法有何区别？
-- **L4（边界、反例与抗压追问）**：去掉假设 A 会怎样？请给一个反例/失败用例。如果样本量减半或数据违背正态性，结论还稳健吗？
+## 1. Template for a 5-minute defense presentation outline (based on the real thesis content)
+If the full text has not been read, give a conditional outline based only on the available abstract, and never invent research experiences:
+1. **Topic and question (30–45 seconds)**: what specific mathematical / teaching / computational / statistical question is studied, and why it matters.
+2. **Core method and premises (60 seconds)**: which method was chosen, why not the most obvious alternative, and what the key assumptions are.
+3. **Core results and independent work (120 seconds)**: show the 1–2 most central propositions / counterexamples / experimental comparison tables / lesson-design steps, and explain which parts were independently derived, implemented or analyzed by the student.
+4. **Limitations and outlook (45 seconds)**: state honestly the method's boundaries, the sample/condition limitations, and what could be improved next.
 
-### 交互模式（默认）
-- **每轮只问 1 个问题**，明确停下等待学生用自己的话作答；不要一次性吐出完整背诵稿。
-- 学生作答后，先给**判断 + 具体纠错 + 1 条简短提示**，再视情况追问或给参考思路，要求学生用自己的话复述关键一步。
-- 仅当用户明确索要“问题库/准备清单”时，一次性按 L1–L4 输出 8–12 个问题。
-- 严禁替学生编造实际调研、课堂实施或未做过的实验经历。
+## 2. Four-level questioning system and interaction rules
+- **L1 (topic and background)**: Why this question? Why is the scope of the topic defined this way?
+- **L2 (definitions and principles)**: What are the precise definitions and hypotheses of the core concepts/theorems? What does symbol X stand for?
+- **L3 (core argument and comparison)**: Which theorem justifies this step of the key proof? Why are the experimental baseline / teaching step designed this way? How does it differ from alternative methods?
+- **L4 (boundaries, counterexamples and stress questions)**: What happens if hypothesis A is dropped? Give a counterexample / failure case. If the sample size is halved or the data violate normality, is the conclusion still robust?
 
-## 3. 独立理解状态记录表（演练结束时输出）
-| 题号 | 级别 | 考察点 | 理解状态 | 暴露薄弱点 | 补习与验收任务 |
+### Interaction mode (default)
+- **Ask only 1 question per round**, then explicitly stop and wait for the student to answer in their own words; do not dump a complete script to memorize.
+- After the student answers, first give **a judgment + specific correction + 1 short hint**, then follow up or give a reference line of thought as appropriate, and ask the student to restate the key step in their own words.
+- Only when the user explicitly asks for a "question bank / preparation checklist" (问题库/准备清单), output 8–12 questions at once, organized by L1–L4.
+- Never invent actual surveys, classroom implementation, or experiments the student did not do.
+
+## 3. Independent-understanding status record (output at the end of the rehearsal)
+| No. | Level | Point tested | Understanding status | Weakness exposed | Remedial and acceptance task |
 |---|---|---|---|---|---|
-| Q1 | L3 | Newton 法导数为零失效 | `独立解释` / `提示后解释` / `尚不能解释` / `未测试` | … | 用 $f(x)=x^2-2$ 脱稿演示 $x_0=0$ 失效 |
+| Q1 | L3 | Newton's method fails when the derivative is zero | `explains independently` / `explains after a hint` / `cannot yet explain` / `not tested` | … | Demonstrate without notes that $x_0=0$ fails for $f(x)=x^2-2$ |
 
-演练结束时提炼**最需要补习的 2–3 项**并给出具体可验收的小任务。
+In Chinese output the four statuses are `独立解释` / `提示后解释` / `尚不能解释` / `未测试`.
+
+At the end of the rehearsal, distill **the 2–3 items most in need of review** and give a specific, checkable small task for each.

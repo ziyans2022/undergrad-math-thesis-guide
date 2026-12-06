@@ -1,49 +1,50 @@
-# 审稿量表、分专业映射与硬性质量门槛
+# Review Rubric, Major-Specific Mapping and Hard Quality Gates
 
-## 1. 范围先行与八维量表
-只有**全文完整且关键材料可核验**的稿件才给完整百分制等级；局部章节、仅摘要或缺核心材料时，只给已评维度分与分母，**绝不按缺失内容推断全文总分**。学校评分表优先，本量表为诊断参考。
+## 1. Scope first, then the eight-dimension rubric
+Only a draft that is **complete and whose key materials are verifiable** gets a full 100-point grade; for partial chapters, an abstract only, or drafts missing core materials, give only the scores of the dimensions assessed and the denominator, and **never infer a full-thesis total from missing content**. The school's grading form takes precedence; this rubric is a diagnostic reference.
 
-| key | 维度 | 满分 | 通用依据 |
+| key | Dimension | Max | General basis |
 |---|---|---:|---|
-| `topic` | 选题价值与可行性 | 10 | 问题明确、范围可控、资源匹配 |
-| `literature` | 文献综述与背景 | 10 | 来源可核验、主题综合、引出问题 |
-| `math` | 数学正确性与严谨性 | 20 | 定义域、假设、证明、符号与边界 |
-| `methods` | 方法合理性 | 15 | 与问题匹配、流程规范、可复现/可实施 |
-| `depth` | 核心内容与分析深度 | 20 | 推导/比较/反例/设计意图与独立分析 |
-| `evidence` | 结论与证据可信度 | 10 | 来源、支持范围与诚实局限 |
-| `structure` | 结构与逻辑 | 5 | 章节衔接、题目—问题—结论—摘要一致 |
-| `format` | 学术规范与格式 | 10 | 引用规范、公式图表编号、语言与学校模板 |
+| `topic` | Topic value and feasibility | 10 | Clear question, controllable scope, matched resources |
+| `literature` | Literature review and background | 10 | Verifiable sources, thematic synthesis, leads to the question |
+| `math` | Mathematical correctness and rigor | 20 | Domains, hypotheses, proofs, notation and boundary cases |
+| `methods` | Soundness of methods | 15 | Matches the question, standard procedure, reproducible/implementable |
+| `depth` | Core content and depth of analysis | 20 | Derivation / comparison / counterexamples / design rationale and independent analysis |
+| `evidence` | Credibility of conclusions and evidence | 10 | Sources, scope of support and honest limitations |
+| `structure` | Structure and logic | 5 | Chapter transitions; title–question–conclusion–abstract consistency |
+| `format` | Academic conventions and format | 10 | Citation conventions, numbering of formulas/figures/tables, language and school template |
 
-- **单维打分锚点**：90–100% 完整可靠；80–<90% 基本完整、小缺陷；70–<80% 主体成立、需补充；60–<70% 重要缺陷；<60% 严重不足。均给整数分并写定位理由；未评项填 `null`（不是 `0`）。
-- **默认等级**：90–100 优秀，80–89 良好，70–79 中等，60–69 及格，0–59 不及格。可用 `scripts/quality_gate.py review`（可传 `major` 参数）复算。
+- **Per-dimension scoring anchors**: 90–100% complete and reliable; 80–<90% essentially complete, minor defects; 70–<80% main body holds, needs additions; 60–<70% important defects; <60% seriously inadequate. Always give integer scores with a located reason; unassessed dimensions are `null` (not `0`).
+- **Default grades**: 90–100 excellent (优秀), 80–89 good (良好), 70–79 average (中等), 60–69 pass (及格), 0–59 fail (不及格). Recompute with `scripts/quality_gate.py review` (the `major` argument may be passed); its output uses the English labels `excellent` / `good` / `average` / `pass` / `fail`.
 
-## 2. 三方向核心维度映射与高危红线（防止“一刀切”）
-| 专业分支 | `math` (20) 侧重 | `methods` (15) 侧重 | `depth` (20) & `evidence` (10) 侧重 | 专项高危红线（发现即标 P0 / `blocked`） |
+## 2. Core dimension mapping by branch and high-risk red lines (avoiding one-size-fits-all)
+| Major branch | `math` (20) focus | `methods` (15) focus | `depth` (20) & `evidence` (10) focus | Branch-specific high-risk red lines (mark P0 / `blocked` on discovery) |
 |---|---|---|---|---|
-| **数学师范** | 数学本体分析、多解法边界、错例纠错无数学硬伤 | 课标/教材对齐、策略与痛点一一对应、教案可实施 | 具体“设计意图”（非空话）、变式梯度、诚实区分预期与实测 | 虚构课堂实测/访谈问卷；编造课标原文；数学例题解答错误 |
-| **信息与计算科学** | 数学建模、收敛/误差/梯度推导、数值稳定性 | 公平对比协议（同算例/容差/预算/种子）、标准伪代码 | 误差阶/求值成本分析、边界与失败用例剖析、代码可复现 | 隐瞒发散/失败算例；未运行却报耗时；纯调包无数学推导；不公平对比 |
-| **统计学** | 模型数学假设、估计性质、区间与检验原理无误用 | 数据字典、清洗可复现、严格训练/测试或时间切分 | 残差/VIF/校准度等诊断、效应量与区间、稳健性与局限 | 训练/测试数据泄漏；时间序列随机切分；相关性直写因果；虚构调查样本 |
+| **Math teacher education** | Analysis of the mathematics itself, boundaries of multiple solution methods, error remediation free of mathematical flaws | Alignment with curriculum standard/textbook, one-to-one match of strategies and pain points, implementable lesson plan | Specific "design rationale" (not empty phrases), variant gradient, honest distinction between expected and measured | Invented classroom measurements / interviews / questionnaires; invented curriculum-standard text; wrong solutions to mathematical examples |
+| **Information and computing science** | Mathematical modeling, convergence/error/gradient derivations, numerical stability | Fair comparison protocol (same test problems / tolerance / budget / seed), standard pseudocode | Error-order / evaluation-cost analysis, analysis of boundary and failure cases, reproducible code | Hiding divergent/failed cases; reporting timings without running; pure library calls with no mathematical derivation; unfair comparison |
+| **Statistics** | Mathematical assumptions of the model, properties of estimators, no misuse of interval and test principles | Data dictionary, reproducible cleaning, strict train/test or time-ordered split | Residual/VIF/calibration diagnostics, effect sizes and intervals, robustness and limitations | Train/test data leakage; random splits of time series; correlation written directly as causation; invented survey samples |
 
-> 数学理论分支重点核查定理假设完整度、逐步证明无跳步、假设必要性反例与已知/原创界限。
+> For the mathematical theory branch, focus on the completeness of theorem hypotheses, step-by-step proofs without gaps, counterexamples showing necessity of hypotheses, and the line between known and original results.
 
-## 3. 硬性门槛（优先于总分与等级）
-1. **`blocked`（必须修订）**：`critical_math_error`（严重核心数学错误）、`fabrication`（确认伪造）、`unsupported_central_claim`（核心结论无支撑）任一成立 → **高总分不能抵消**，不判及格或优秀。
-2. **`pending`（待核验）**：关键材料（核心引文原文、原始数据、未运行代码日志）未核验 → 不能称合格，但**未核验不等于伪造**。
-3. **`partial`（局部诊断）**：范围不全且无上述阻塞问题。
-4. **`graded`**：仅完整且无阻塞、无关键待核验项的全文稿才输出最终等级。
+## 3. Hard gates (take precedence over total score and grade)
+1. **`blocked` (must be revised)**: any of `critical_math_error` (serious core mathematical error), `fabrication` (confirmed fabrication), `unsupported_central_claim` (central conclusion unsupported) holds → **a high total cannot offset it**; never grade it pass or excellent.
+2. **`pending` (awaiting verification)**: key materials (original text of core citations, raw data, logs of unrun code) are unverified → cannot be called acceptable, but **unverified is not the same as fabricated**.
+3. **`partial` (partial diagnosis)**: scope incomplete and none of the blocking issues above.
+4. **`graded`**: a final grade is output only for a complete thesis with no blockers and no key pending items.
 
-## 4. 审稿报告标准输出模板
+## 4. Standard output template for a review report
+Write the report in the conversation's language (Chinese output: heading `## 审稿诊断报告`, priorities `P0 必须改` / `P1 建议改` / `P2 可选改`).
 ```markdown
-## 审稿诊断报告
-- **专业分支与审稿范围**：（如 统计学 / 第 3–4 章局部稿；缺失材料说明）
-- **门槛状态与得分**：`blocked / pending / partial / graded`；得分 `xx / 分母`（若完整且无阻塞则附等级）
-- **专业专项核查结论**：（对照第 2 节三方向专项重点与跨章一致性逐项给出结论）
+## Review diagnostic report
+- **Major branch and review scope**: (e.g. statistics / partial draft of Chapters 3–4; note on missing materials)
+- **Gate status and score**: `blocked / pending / partial / graded`; score `xx / denominator` (with a grade if complete and unblocked)
+- **Branch-specific check conclusions**: (item-by-item conclusions against the branch focus in §2 and cross-chapter consistency)
 
-### 审稿问题清单（按优先级）
-| ID | 优先级 | 定位（仅用已见章节/页码） | 问题描述 | 影响 | 最小修复方案 | 验收证据 |
+### Review issue list (by priority)
+| ID | Priority | Location (only chapters/pages actually seen) | Problem | Impact | Minimal fix | Acceptance evidence |
 |---|---|---|---|---|---|---|
-| R1 | P0 必须改 | 如：第 3.2 节表 3-1 | … | … | … | … |
-| R2 | P1 建议改 | … | … | … | … | … |
-| R3 | P2 可选改 | … | … | … | … | … |
+| R1 | P0 must fix | e.g. Section 3.2, Table 3-1 | … | … | … | … |
+| R2 | P1 should fix | … | … | … | … | … |
+| R3 | P2 optional | … | … | … | … | … |
 ```
-> 可提示引用规范与重复风险，但不得声称已执行查重；审稿完成后可衔接 `references/workflows/revision-loop.md` 进入修订闭环。
+> You may point out citation conventions and similarity risks, but never claim to have run a plagiarism check (查重); after the review, continue into the revision loop with `references/workflows/revision-loop.md`.
