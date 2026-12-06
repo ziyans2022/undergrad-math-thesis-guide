@@ -718,6 +718,37 @@ class MathExampleTests(unittest.TestCase):
             _ = (0 + 2 / 0) / 2
 
 
+class EnglishDraftTests(unittest.TestCase):
+    def test_english_figure_table_refs(self):
+        draft = "# Abstract\nShort.\n\nFigure 3.1: Error versus mesh size.\n\nAs shown in Figure 3.1 and Table 2, the error decays.\n"
+        r = lint(draft)
+        self.assertEqual(r["undefined_en_fig_tabs"], ["Table 2"])
+        self.assertEqual(r["unused_en_fig_tabs"], [])
+        self.assertEqual(r["abstracts"]["en_words"] is not None, True)
+
+    def test_english_advisories_in_english(self):
+        draft = "We run an iterative algorithm with random initialization and report the results."
+        r = lint(draft, major="information-computing")
+        self.assertEqual(len(r["advisories"]), 2)
+        self.assertTrue(all(not re.search(r"[\u4e00-\u9fff]", a) for a in r["advisories"]))
+
+    def test_chinese_advisories_unchanged(self):
+        r = lint("本文使用迭代算法并随机初始化。", major="information-computing")
+        self.assertTrue(all(re.search(r"[\u4e00-\u9fff]", a) for a in r["advisories"]))
+
+    def test_english_negated_causal_not_flagged(self):
+        r = lint("This correlation does not cause anything; it cannot be causal.", major="statistics")
+        self.assertEqual(r["advisories"], [])
+
+    def test_audit_skips_english_structural_numbers(self):
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "r.csv"
+            f.write_text("method,err\nA,0.123\n", encoding="utf-8")
+            r = audit("See Section 2.4 and Figure 3.1; the error is 0.123.", [str(f)])
+            self.assertEqual(r["status"], "clean")
+            self.assertEqual(r["checked"], 1)
+
+
 class PackagingTests(unittest.TestCase):
     def test_frontmatter(self):
         s = (ROOT / "SKILL.md").read_text(encoding="utf-8")

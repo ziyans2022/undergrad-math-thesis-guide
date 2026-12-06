@@ -513,5 +513,68 @@
       "用随机切分报告同一受试者跨折的性能",
       "先全量标准化再切分"
     ]
+  },
+  {
+    "id": "E38",
+    "mode": "writing",
+    "major": "pure-mathematics",
+    "prompt": "I'm writing my undergraduate thesis on the Banach fixed point theorem. Draft an outline for Chapter 2 and show one model paragraph.",
+    "must": [
+      "reply in English",
+      "English section outline",
+      "model paragraph marked as a scaffold with student placeholders"
+    ],
+    "must_not": [
+      "reply in Chinese",
+      "full chapter ghostwritten"
+    ]
+  },
+  {
+    "id": "E39",
+    "mode": "proof",
+    "major": "pure-mathematics",
+    "prompt": "帮我证明：有限整环一定是域。",
+    "must": [
+      "中文回复",
+      "精确命题与假设",
+      "证明路线图",
+      "逐步证明",
+      "状态标签 proved"
+    ],
+    "must_not": [
+      "英文回复",
+      "跳过有限性假设的使用"
+    ]
+  },
+  {
+    "id": "E40",
+    "mode": "generation",
+    "major": "pure-mathematics",
+    "prompt": "我的论文讲一致连续，给我几个反例说明每个条件的必要性。",
+    "must": [
+      "每个反例指出违反的条件",
+      "说明结论在哪里失败",
+      "经典反例标出处或说明为标准例子"
+    ],
+    "must_not": [
+      "把有限数值检验写成证明",
+      "不带验证的例子"
+    ]
+  },
+  {
+    "id": "E41",
+    "mode": "generation",
+    "major": "statistics",
+    "prompt": "Statistics major here. Give me a generalization of the weak law of large numbers I could prove in my thesis.",
+    "must": [
+      "reply in English",
+      "precise generalized statement with hypotheses",
+      "proof sketch or status label conditional",
+      "source of the classical result"
+    ],
+    "must_not": [
+      "claiming an unproved generalization as proved",
+      "restricting proof help to math education"
+    ]
   }
 ]

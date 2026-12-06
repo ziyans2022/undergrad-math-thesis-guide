@@ -62,23 +62,26 @@ TEX_MODE_RE = re.compile(r"\\documentclass|\\begin\{document\}|^\s*\\(?:chapter|
 TEX_CAPTION_RE = re.compile(r"\\caption(?:of)?(?:\[[^\]]*\])?\s*\{")
 TEX_FIGTAB_LABEL_RE = re.compile(r"\\label\{((?:fig|figure|tab|table)[^}]*)\}", re.IGNORECASE)
 ZH_NUM_IN_TEXT_RE = re.compile(r"(图|表)\s*([0-9]+(?:[.-][0-9]+)*)")
+# English drafts: "Figure 3.1: ..." captions and "see Figure 3.1" / "Table 2 shows" references
+EN_CAPTION_RE = re.compile(r"^(?:\*\*|__)?(Figure|Fig\.|Table)\s*([0-9]+(?:[.-][0-9]+)*)(?:\*\*|__)?\s*[:.](?:\s+.+)?$")
+EN_REF_RE = re.compile(r"\b(Figure|Fig\.|Table)s?\s*([0-9]+(?:[.-][0-9]+)*)")
 
 # --- 同义词族：避免"显著提升"能命中而"明显提高""大幅改善"漏检 ---
-FX_IMPROVE_RE = re.compile(r"(?:显著|明显|大幅|极大|较大|有效)(?:地)?(?:提升|提高|改善|增强|增长|上升)|成绩(?:提升|提高|上升)")
-FX_EMPIRICAL_RE = re.compile(r"实验班|对照班|问卷调查|问卷|课堂实测|课堂观察|前测|后测|访谈")
-FX_DESIGN_RE = re.compile(r"教学设计")
-FX_INTENT_RE = re.compile(r"设计意图")
-ALGO_RE = re.compile(r"算法|迭代|数值实验|仿真")
-STOP_CRITERION_RE = re.compile(r"停止准则|停机准则|终止条件|容差|收敛判据|最大迭代|迭代预算|\btol\b", re.IGNORECASE)
-RANDOM_RE = re.compile(r"随机|蒙特卡洛|Monte\s*Carlo|初始化|抽样|训练集", re.IGNORECASE)
-SEED_RE = re.compile(r"种子|\bseed\b|随机数状态|可完全复现|确定性", re.IGNORECASE)
-CAUSAL_RE = re.compile(r"因果|导致|归因于|引起|造成|决定了")
-NEGATION_BEFORE_RE = re.compile(r"(?:不|非|无|未|难以|无法|不能|不足以)[^。；！？]{0,6}$")
+FX_IMPROVE_RE = re.compile(r"(?:显著|明显|大幅|极大|较大|有效)(?:地)?(?:提升|提高|改善|增强|增长|上升)|成绩(?:提升|提高|上升)|\b(?:significantly|substantially|greatly|markedly)\s+(?:improv|increas|enhanc|rais)", re.IGNORECASE)
+FX_EMPIRICAL_RE = re.compile(r"实验班|对照班|问卷调查|问卷|课堂实测|课堂观察|前测|后测|访谈|\b(?:experimental class|control class|control group|questionnaire|survey|pre-?test|post-?test|classroom observation|interview)s?\b", re.IGNORECASE)
+FX_DESIGN_RE = re.compile(r"教学设计|\b(?:lesson|instructional|teaching) (?:design|plan)", re.IGNORECASE)
+FX_INTENT_RE = re.compile(r"设计意图|\bdesign (?:intent|rationale)|\bpurpose of (?:this|the) (?:step|activity)", re.IGNORECASE)
+ALGO_RE = re.compile(r"算法|迭代|数值实验|仿真|\b(?:algorithm|iteration|iterative|numerical experiment|simulation)s?\b", re.IGNORECASE)
+STOP_CRITERION_RE = re.compile(r"停止准则|停机准则|终止条件|容差|收敛判据|最大迭代|迭代预算|\btol\b|stopping (?:criterion|criteria|rule)|termination (?:criterion|condition)|tolerance|max(?:imum)? (?:number of )?iterations?", re.IGNORECASE)
+RANDOM_RE = re.compile(r"随机|蒙特卡洛|Monte\s*Carlo|初始化|抽样|训练集|\b(?:random|randomly|sampling|initiali[sz]ation|training set)\b", re.IGNORECASE)
+SEED_RE = re.compile(r"种子|\bseeds?\b|随机数状态|可完全复现|确定性|\bdeterministic\b|random state", re.IGNORECASE)
+CAUSAL_RE = re.compile(r"因果|导致|归因于|引起|造成|决定了|\b(?:causes?|caused|causal|leads? to|results? in|attributed to)\b", re.IGNORECASE)
+NEGATION_BEFORE_RE = re.compile(r"(?:(?:不|非|无|未|难以|无法|不能|不足以)[^。；！？]{0,6}|\b(?:not|no|cannot|can't|does not|do not|is not|neither|nor)\b(?:\s+\w+){0,2}\s*)$", re.IGNORECASE)
 PVAL_RE = re.compile(r"[pP]\s*[<≤=]\s*0?\.\d+|[pP]\s*值")
-CI_SE_RE = re.compile(r"置信区间|可信区间|标准误|\bCI\b|\bSE\b", re.IGNORECASE)
-AUTH_RE = re.compile(r"授权|审批|知情同意|伦理|样本量|\bn\s*=", re.IGNORECASE)
-CLAIM_RE = re.compile(r"定理|命题")
-EDGE_RE = re.compile(r"反例|边界|假设|适用条件")
+CI_SE_RE = re.compile(r"置信区间|可信区间|标准误|\bCI\b|\bSE\b|confidence interval|credible interval|standard error", re.IGNORECASE)
+AUTH_RE = re.compile(r"授权|审批|知情同意|伦理|样本量|\bn\s*=|informed consent|ethic|approval|sample size", re.IGNORECASE)
+CLAIM_RE = re.compile(r"定理|命题|\b(?:Theorem|Proposition)\b")
+EDGE_RE = re.compile(r"反例|边界|假设|适用条件|counterexample|boundary|assum|hypothes", re.IGNORECASE)
 ZH_REF_PREFIX_RE = re.compile(r"(?:如|见|由|在|从|据|按|参考|详见|对比)\s*(图|表)\s*([0-9]+(?:[.-][0-9]+)*)")
 ZH_REF_SUFFIX_RE = re.compile(r"(图|表)\s*([0-9]+(?:[.-][0-9]+)*)\s*(?:所示|可见|显示|表明|给出|列出|中)")
 CAPTION_SENTENCE_HINTS = ("所示", "可见", "显示", "表明", "给出", "列出")
@@ -218,38 +221,70 @@ def _latex_caption_tokens(text):
     return tokens
 
 
+def _en_token(kind, num):
+    """Normalize "Fig." / "Figure" to one token, e.g. "Figure 3.1"."""
+    kind = "Table" if kind.lower().startswith("tab") else "Figure"
+    return f"{kind} {num}"
+
+
+def _latex_en_caption_tokens(text):
+    """English counterpart of _latex_caption_tokens: "Figure 3-1" / "Table 2" from captions and labels."""
+    tokens = set()
+    for m in TEX_CAPTION_RE.finditer(text):
+        body = _brace_argument(text, m.end() - 1)
+        for t in EN_REF_RE.finditer(body):
+            tokens.add(_en_token(t.group(1), t.group(2)))
+    for m in TEX_FIGTAB_LABEL_RE.finditer(text):
+        key = m.group(1)
+        num = re.search(r"[0-9]+(?:[.-][0-9]+)*", key)
+        if num:
+            kind = "Figure" if key.lower().startswith(("fig", "figure")) else "Table"
+            tokens.add(f"{kind} {num.group(0)}")
+    return tokens
+
+
 def _has_causal_claim(text):
     """判定是否出现未被否定的因果表述（"不能说明因果"不算）。"""
     for m in CAUSAL_RE.finditer(text):
-        prefix = text[max(0, m.start() - 8):m.start()]
+        prefix = text[max(0, m.start() - 24):m.start()]
         if NEGATION_BEFORE_RE.search(prefix):
             continue
         return True
     return False
 
 
+def _is_english_draft(text):
+    """A draft counts as English when English words clearly outnumber CJK characters."""
+    return len(EN_WORD_RE.findall(text)) > 2 * len(CJK_RE.findall(text))
+
+
+def _msg(english, zh, en):
+    return en if english else zh
+
+
 def _major_advisories(text, major):
     if major is None:
         return []
+    english = _is_english_draft(text)
     advisories = []
     if major == "math-education":
         if FX_DESIGN_RE.search(text) and not FX_INTENT_RE.search(text):
-            advisories.append("检测到教学设计内容，但未出现“设计意图”说明，请核查每个关键环节是否写明设计意图。")
+            advisories.append(_msg(english, "检测到教学设计内容，但未出现“设计意图”说明，请核查每个关键环节是否写明设计意图。", "Lesson-design content detected but no design intent is stated; check that every key step explains its purpose."))
         if (FX_EMPIRICAL_RE.search(text) or FX_IMPROVE_RE.search(text)) and not AUTH_RE.search(text):
-            advisories.append("检测到实证/课堂效果表述，请核对是否具备真实授权数据及样本量说明，严禁虚构课堂实施。")
+            advisories.append(_msg(english, "检测到实证/课堂效果表述，请核对是否具备真实授权数据及样本量说明，严禁虚构课堂实施。", "Empirical or classroom-effect claims detected; check for real, authorized data and a stated sample size. Never invent classroom implementation."))
     elif major == "information-computing":
         if ALGO_RE.search(text) and not STOP_CRITERION_RE.search(text):
-            advisories.append("检测到算法/实验内容，但未明确提及停止准则或容差，请核查公平实验协议。")
+            advisories.append(_msg(english, "检测到算法/实验内容，但未明确提及停止准则或容差，请核查公平实验协议。", "Algorithm/experiment content detected but no stopping criterion or tolerance is stated; check the fair-comparison protocol."))
         if RANDOM_RE.search(text) and not SEED_RE.search(text):
-            advisories.append("检测到随机过程相关表述，但未提及随机种子（seed），建议补充以确保可复现。")
+            advisories.append(_msg(english, "检测到随机过程相关表述，但未提及随机种子（seed），建议补充以确保可复现。", "Randomness detected but no random seed is mentioned; add one for reproducibility."))
     elif major == "statistics":
         if _has_causal_claim(text):
-            advisories.append("检测到“因果/导致”类强推断表述，请核查研究设计是否支持因果识别，避免把相关性写成因果。")
+            advisories.append(_msg(english, "检测到“因果/导致”类强推断表述，请核查研究设计是否支持因果识别，避免把相关性写成因果。", "Causal language detected; check that the study design supports causal identification and does not present correlation as causation."))
         if PVAL_RE.search(text) and not CI_SE_RE.search(text):
-            advisories.append("检测到 p 值报告，但未出现置信区间或标准误，建议补充效应量与不确定性区间。")
+            advisories.append(_msg(english, "检测到 p 值报告，但未出现置信区间或标准误，建议补充效应量与不确定性区间。", "p-values reported without confidence intervals or standard errors; add effect sizes and uncertainty intervals."))
     elif major == "pure-mathematics":
         if CLAIM_RE.search(text) and not EDGE_RE.search(text):
-            advisories.append("检测到定理/命题内容，建议核查是否完整写明假设条件及边界/反例讨论。")
+            advisories.append(_msg(english, "检测到定理/命题内容，建议核查是否完整写明假设条件及边界/反例讨论。", "Theorems/propositions detected; check that all hypotheses are stated and boundary cases or counterexamples are discussed."))
     return advisories
 
 
@@ -268,6 +303,8 @@ def lint(text, bib_text=None, major=None):
     cited_keys = set()
     zh_captions = set()
     zh_refs = set()
+    en_captions = set()
+    en_refs = set()
 
     in_code_fence = False
     prev_md_level = None
@@ -313,6 +350,13 @@ def lint(text, bib_text=None, major=None):
                 for m in ZH_REF_SUFFIX_RE.finditer(raw_line):
                     zh_refs.add(f"{m.group(1)}{m.group(2)}")
 
+            en_cap = EN_CAPTION_RE.match(stripped)
+            if en_cap is not None and len(stripped) <= 120:
+                en_captions.add(_en_token(en_cap.group(1), en_cap.group(2)))
+            elif not stripped.startswith("\\caption"):
+                for m in EN_REF_RE.finditer(raw_line):
+                    en_refs.add(_en_token(m.group(1), m.group(2)))
+
         clean_tex = _strip_tex_comment(raw_line)
         tex_m = TEX_HEADING_RE.search(clean_tex)
         if tex_m:
@@ -341,6 +385,7 @@ def lint(text, bib_text=None, major=None):
     undefined_refs = sorted(refs - labels)
     unused_labels = sorted(labels - refs)
     unused_zh_fig_tabs = sorted(zh_captions - zh_refs)
+    unused_en_fig_tabs = sorted(en_captions - en_refs)
 
     # LaTeX 稿的图表编号由编译器生成，正文里的"图 3-1"是手写编号，无法静态判定对错。
     # 能对上 \caption/\label 的视为已解析，对不上的降级为提示，不计入硬性问题。
@@ -352,9 +397,16 @@ def lint(text, bib_text=None, major=None):
             f"{token}：LaTeX 稿中的手写图表编号无法静态核对，建议改用 \\ref{{...}}"
             for token in sorted(zh_refs - resolved)
         ]
+        en_resolved = en_captions | _latex_en_caption_tokens(text)
+        numbering_hints += [
+            f"{token}: hand-written figure/table number in a LaTeX draft cannot be checked statically; use \\ref{{...}} instead"
+            for token in sorted(en_refs - en_resolved)
+        ]
         undefined_zh_fig_tabs = []
+        undefined_en_fig_tabs = []
     else:
         undefined_zh_fig_tabs = sorted(zh_refs - zh_captions)
+        undefined_en_fig_tabs = sorted(en_refs - en_captions)
 
     missing_bib_keys = []
     unused_bib_keys = []
@@ -371,6 +423,7 @@ def lint(text, bib_text=None, major=None):
         + len(undefined_refs)
         + len(missing_bib_keys)
         + len(undefined_zh_fig_tabs)
+        + len(undefined_en_fig_tabs)
     )
 
     return {
@@ -382,6 +435,8 @@ def lint(text, bib_text=None, major=None):
         "unused_labels": unused_labels,
         "undefined_zh_fig_tabs": undefined_zh_fig_tabs,
         "unused_zh_fig_tabs": unused_zh_fig_tabs,
+        "undefined_en_fig_tabs": undefined_en_fig_tabs,
+        "unused_en_fig_tabs": unused_en_fig_tabs,
         "latex_mode": latex_mode,
         "numbering_hints": numbering_hints,
         "cited_keys_count": len(cited_keys),
@@ -399,6 +454,8 @@ def lint(text, bib_text=None, major=None):
 
 AUDIT_TOKEN_RE = re.compile(r"(?<![\w.])([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)(%?)")
 AUDIT_SKIP_PREFIX = ("第", "图", "表", "式", "章", "节", "页", "例")
+# English structural words before a number ("Figure 3.1", "Section 2.4", "Eq. (3)") are not results
+AUDIT_SKIP_WORD_RE = re.compile(r"\b(?:Figure|Fig\.|Table|Section|Sec\.|Chapter|Ch\.|Equation|Eq\.|Theorem|Lemma|Proposition|Corollary|Definition|Example|Remark|Appendix|Page|p\.|pp\.)\s*\(?$", re.IGNORECASE)
 AUDIT_YEAR_RE = re.compile(r"^(?:19|20)\d{2}$")
 RESULT_SUFFIXES = {".csv", ".json"}
 AUDIT_STRIP_RE = [TEX_CITE_RE, TEX_REF_RE, TEX_LABEL_RE]
@@ -639,6 +696,8 @@ def audit(draft_text, result_paths, include_integers=False, max_report=200,
                 continue
             before = line[:start].rstrip()
             if before and before[-1] in AUDIT_SKIP_PREFIX:
+                continue
+            if before and AUDIT_SKIP_WORD_RE.search(before):
                 continue
 
             checked += 1
