@@ -8,13 +8,21 @@ On load, the plugin reads `skills/undergrad-math-thesis-guide/SKILL.md` and regi
 
 The skill supervises undergraduate mathematics theses in math education, information and computing science, statistics, and pure/applied mathematics: topic selection, opening report, literature review, outline, chapter writing, proof checking, algorithm and statistics experiments, reproducible code, review, revision and defense.
 
-The bundled skill is exactly `git archive v2.6.1` of this repository (without `__pycache__`/`.pyc`). Newer skill releases on `main` (v2.7, v2.8) are not part of this package.
+## Screenshots
+
+Quick user guide for the skill (v2.6):
+
+![Quick user guide](usage-guide.jpg)
 
 ## Install
 
+From npm:
+
 ```sh
-dsh plugin --profile web add -w https://github.com/ziyans2022/undergrad-math-thesis-guide/releases/download/dsh-plugin-v2.6.1/dsh-undergrad-math-thesis-2.6.1.tgz
+dsh plugin --profile web add dsh-undergrad-math-thesis
 ```
+
+Or from the GitHub release tarball:
 
 Restart the profile afterwards if the skill does not appear in the catalog right away.
 

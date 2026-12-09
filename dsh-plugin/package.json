@@ -10,7 +10,8 @@
     ".": "./index.js",
     "./package.json": "./package.json",
     "./cordis.patch.yml": "./cordis.patch.yml",
-    "./locale/*.json": "./locale/*.json"
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "files": [
     "index.js",
@@ -18,7 +19,9 @@
     "locale",
     "skills",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "icon.svg",
+    "icon.png"
   ],
   "engines": {
     "node": ">=18"
